@@ -4,6 +4,11 @@ import HomeHero from "@/components/sections/HomeHero";
 import WorkSection from "@/components/sections/WorkSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
 import TechnicalSkillsSection from "@/components/sections/TechnicalSkillsSection";
+import AchievementsSection from "@/components/sections/AchievementsSection";
+import CertificationsSection from "@/components/sections/CertificationsSection";
+import HackathonsWorkshopsSection from "@/components/sections/HackathonsWorkshopsSection";
+import ConnectSection from "@/components/sections/ConnectSection";
+
 
 /*
  * THE STACK.
@@ -31,7 +36,7 @@ export default function Home() {
         {/* keepOnMobile: these three fill one screen at any size, so they stay
             cinematic frames on phones too. The rest release into normal flow —
             their mobile layouts are tall and a fixed frame would clip them. */}
-        <Scene order={1} runway={6} id="intro" keepOnMobile>
+        <Scene order={1} runway={3} id="intro" keepOnMobile>
           <TunnelIntro />
         </Scene>
 
@@ -39,17 +44,26 @@ export default function Home() {
           <HomeHero />
         </Scene>
 
-        <Scene order={3} runway={6} id="work">
+        <Scene order={3} runway={5} id="work">
           <WorkSection />
         </Scene>
 
-        <Scene order={4} runway={10} id="experience">
+        <Scene order={4} runway={5} id="experience">
           <ExperienceSection />
         </Scene>
-
         <Scene order={5} runway={8} id="skills">
           <TechnicalSkillsSection />
         </Scene>
+
+        <Scene order={6} runway={4} id="achievements">
+          <AchievementsSection />
+        </Scene>
+
+        <CertificationsSection />
+
+        <HackathonsWorkshopsSection />
+
+        <ConnectSection />
       </main>
     </>
   );

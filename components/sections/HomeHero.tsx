@@ -3,7 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { sceneScrub } from "@/lib/scene";
-import { Code2, GraduationCap, Lightbulb, Star, ArrowUpRight, Menu, Mail, ArrowDown } from "lucide-react";
+import { Code2, GraduationCap, Lightbulb, Star, ArrowUpRight, Menu, X, Mail, ArrowDown, Download } from "lucide-react";
 import GooeyNav from "@/components/ui/GooeyNav";
 import SplitText from "@/components/ui/SplitText";
 import BlurText from "@/components/ui/BlurText";
@@ -33,10 +33,11 @@ export default function HomeHero() {
   const leftColRef = useRef<HTMLDivElement>(null);
 
   const [cursorVisible, setCursorVisible] = useState(false);
-  const cursorX = useRef<any>(null);
-  const cursorY = useRef<any>(null);
-  const imageX = useRef<any>(null);
-  const imageY = useRef<any>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const cursorX = useRef<gsap.QuickToFunc | null>(null);
+  const cursorY = useRef<gsap.QuickToFunc | null>(null);
+  const imageX = useRef<gsap.QuickToFunc | null>(null);
+  const imageY = useRef<gsap.QuickToFunc | null>(null);
 
   // Mouse Parallax Logic
   useEffect(() => {
@@ -88,7 +89,7 @@ export default function HomeHero() {
     const rootEl = rootRef.current;
     if (!rootEl) return;
 
-    let ctx = gsap.context(() => {
+    const ctx = gsap.context(() => {
       
       /* ================= LOAD ANIMATION ================= */
       const tlLoad = gsap.timeline({ delay: 0.2 });
@@ -250,18 +251,66 @@ export default function HomeHero() {
         <div className={styles.navLinks}>
           <GooeyNav 
             items={[
-              { label: "Home", href: "#" },
+              { label: "Home", href: "#home" },
               { label: "Work", href: "#work" },
-              { label: "About", href: "#" },
-              { label: "Journey", href: "#" },
-              { label: "Contact", href: "#" },
+              { label: "Experience", href: "#experience" },
+              { label: "Skills", href: "#skills" },
+              { label: "Achievements", href: "#achievements" },
+              { label: "Contact", href: "#contact" },
             ]} 
           />
         </div>
-        <div className={styles.menuBtn}>
-          <Menu size={20} />
-        </div>
+        <button
+          type="button"
+          className={styles.menuBtn}
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+        >
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </nav>
+
+      {mobileMenuOpen && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 45,
+            background: "rgba(255, 255, 255, 0.96)",
+            backdropFilter: "blur(12px)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "1.75rem",
+          }}
+        >
+          {[
+            { label: "Home", href: "#home" },
+            { label: "Work", href: "#work" },
+            { label: "Experience", href: "#experience" },
+            { label: "Skills", href: "#skills" },
+            { label: "Achievements", href: "#achievements" },
+            { label: "Contact", href: "#contact" },
+          ].map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={() => setMobileMenuOpen(false)}
+              style={{
+                fontSize: "1.5rem",
+                fontWeight: 700,
+                color: "#111111",
+                textDecoration: "none",
+                letterSpacing: "-0.02em",
+              }}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      )}
 
       <div className={styles.inner}>
         
@@ -316,7 +365,7 @@ export default function HomeHero() {
               <div className={styles.statRow}>
                 <Code2 size={24} strokeWidth={1.5} className={styles.statIcon} />
                 <div className={styles.statLabel}>Projects</div>
-                <div className={styles.statValue}>15+</div>
+                <div className={styles.statValue}>6+</div>
               </div>
               <div className={styles.statRow}>
                 <GraduationCap size={24} strokeWidth={1.5} className={styles.statIcon} />
@@ -336,12 +385,17 @@ export default function HomeHero() {
             </div>
 
             <div className={styles.actions}>
-              <button className={styles.btnPrimary}>
+              <a href="#work" className={styles.btnPrimary} style={{ textDecoration: "none" }}>
                 EXPLORE MY WORK <ArrowUpRight size={16} />
-              </button>
-              <button className={styles.btnSecondary}>
-                ABOUT ME <ArrowUpRight size={16} />
-              </button>
+              </a>
+              <a
+                href="/Jeevan_Kumar_Resume.pdf"
+                download="Jeevan_Kumar_M_Resume.pdf"
+                className={styles.btnSecondary}
+                style={{ textDecoration: "none" }}
+              >
+                DOWNLOAD RESUME <Download size={16} />
+              </a>
             </div>
           </div>
 

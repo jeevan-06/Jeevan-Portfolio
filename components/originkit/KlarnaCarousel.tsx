@@ -152,23 +152,36 @@ export default function KlarnaCarousel(props: KlarnaCarouselProps) {
         return { x, y, deg, scale, opacity, zIndex };
     }
 
-    const imgSweep = 260,
-        imgDip = 150;
     const contentVariants = {
         enter: (d: number) => ({
-            x: d * imgSweep,
-            y: imgDip,
             opacity: 0,
-            scale: 0.82,
-            rotate: d * 8,
+            scale: d > 0 ? 1.15 : 0.85,
+            y: d > 0 ? -20 : 20,
+            filter: "blur(8px)",
         }),
-        center: { x: 0, y: 0, opacity: 1, scale: 1, rotate: 0 },
+        center: { 
+            x: 0, 
+            y: 0, 
+            opacity: 1, 
+            scale: 1, 
+            rotate: 0,
+            filter: "blur(0px)",
+            transition: {
+                duration: 0.6,
+                ease: [0.22, 1, 0.36, 1] as const,
+                staggerChildren: 0.08,
+                delayChildren: 0.1
+            }
+        },
         exit: (d: number) => ({
-            x: -d * imgSweep,
-            y: imgDip,
             opacity: 0,
-            scale: 0.82,
-            rotate: -d * 8,
+            scale: d > 0 ? 0.85 : 1.15,
+            y: d > 0 ? 20 : -20,
+            filter: "blur(8px)",
+            transition: {
+                duration: 0.5,
+                ease: [0.22, 1, 0.36, 1] as const
+            }
         }),
     };
 
@@ -210,7 +223,6 @@ export default function KlarnaCarousel(props: KlarnaCarouselProps) {
                         initial="enter"
                         animate="center"
                         exit="exit"
-                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                         style={{
                             position: "absolute",
                             inset: 0,
@@ -242,7 +254,7 @@ export default function KlarnaCarousel(props: KlarnaCarouselProps) {
                             color: labelColor,
                             transform: `translate(${labelX}px, ${labelY}px)`,
                             fontFamily: labelFont?.fontFamily,
-                            fontWeight: labelFont?.fontWeight as any,
+                            fontWeight: labelFont?.fontWeight as React.CSSProperties["fontWeight"],
                             fontSize: labelFont?.fontSize,
                             fontStyle: labelFont?.fontStyle,
                             letterSpacing: labelFont?.letterSpacing,

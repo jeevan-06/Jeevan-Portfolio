@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-background: var(--background, #0b0c0e);
+  --color-foreground: var(--foreground, #ecedee);
+  --color-card: var(--card, #131417);
+  --color-card-foreground: var(--card-foreground, #ecedee);
+  --color-primary: var(--primary, #111111);
+  --color-primary-foreground: var(--primary-foreground, #ffffff);
+  --color-muted: var(--muted, #f4f4f5);
+  --color-muted-foreground: var(--muted-foreground, #71717a);
+  --color-accent: var(--accent-surface, #f4f4f5);
+  --color-accent-foreground: var(--accent-foreground, #111111);
+  --color-border: var(--border, #e4e4e7);
+  --color-ring: var(--ring, #2563eb);
+  --color-chart-2: var(--chart-2, #2563eb);
+}
+
 /* ============ DESIGN TOKENS — 01_DESIGN_SYSTEM.md (sampled from Figma) ============ */
 :root {
   --bg: #0B0C0E;
@@ -22,14 +38,17 @@
   --dur-base: 400ms;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
 html {
-  scroll-behavior: auto; /* Lenis owns scrolling */
+  scroll-behavior: auto;
+  /* Lenis owns scrolling */
 }
 
 /* fixed header must never cover the top of a section — this covers native
@@ -38,6 +57,7 @@ html {
 :root {
   --nav-offset: 104px;
 }
+
 section[id],
 [id] {
   scroll-margin-top: var(--nav-offset);
@@ -47,6 +67,7 @@ html.lenis,
 html.lenis body {
   height: auto;
 }
+
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
@@ -56,6 +77,7 @@ html {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+
 ::-webkit-scrollbar {
   display: none;
   width: 0;
@@ -93,6 +115,7 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
 button {
   font: inherit;
   border: none;

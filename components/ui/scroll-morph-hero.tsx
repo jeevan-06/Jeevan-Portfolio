@@ -196,13 +196,19 @@ export default function IntroAnimation() {
     }, []);
 
     const scatterPositions = useMemo(() => {
-        return IMAGES.map(() => ({
-            x: (Math.random() - 0.5) * 1500,
-            y: (Math.random() - 0.5) * 1000,
-            rotation: (Math.random() - 0.5) * 180,
-            scale: 0.6,
-            opacity: 0,
-        }));
+        return IMAGES.map((_, i) => {
+            const pseudo = (seed: number) => {
+                const v = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+                return v - Math.floor(v);
+            };
+            return {
+                x: (pseudo(i + 1) - 0.5) * 1500,
+                y: (pseudo(i + 101) - 0.5) * 1000,
+                rotation: (pseudo(i + 201) - 0.5) * 180,
+                scale: 0.6,
+                opacity: 0,
+            };
+        });
     }, []);
 
     const [morphValue, setMorphValue] = useState(0);

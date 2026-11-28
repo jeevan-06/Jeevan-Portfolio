@@ -28,19 +28,34 @@ export function headerOffset() {
 export function scrollToHash(hash: string) {
   if (typeof document === "undefined") return;
 
-  const toTop = hash === "#home" || hash === "#top" || hash === "#";
+  const toTop = hash === "#top" || hash === "#" || hash === "#intro";
   const target = toTop ? null : document.querySelector(hash);
   if (!toTop && !target) return;
 
   const lenis = getLenis();
 
+  // Sticky [data-scene] elements report top=0 while pinned; compute true document offset
+  let targetY: number | null = null;
+  if (!toTop && target) {
+    const hold = target.closest("[data-scene]");
+    const parent = (hold ?? target).parentElement;
+    if (hold && parent) {
+      let y = 0;
+      for (const child of Array.from(parent.children)) {
+        if (child === hold) break;
+        y += (child as HTMLElement).offsetHeight;
+      }
+      targetY = y;
+    }
+  }
+
   if (lenis) {
     if (toTop) lenis.scrollTo(0, { duration: 1.1 });
+    else if (targetY !== null) lenis.scrollTo(targetY, { duration: 1.1 });
     else lenis.scrollTo(target as HTMLElement, { offset: -headerOffset(), duration: 1.1 });
   } else {
-    /* reduced motion / no Lenis — scroll-margin-top in globals.css
-       keeps the landing position correct here too */
     if (toTop) window.scrollTo({ top: 0 });
+    else if (targetY !== null) window.scrollTo({ top: targetY });
     else (target as HTMLElement).scrollIntoView();
   }
 

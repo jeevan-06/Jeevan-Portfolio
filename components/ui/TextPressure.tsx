@@ -11,12 +11,12 @@ const getAttr = (distance: number, maxDist: number, minVal: number, maxVal: numb
   return Math.max(minVal, val + minVal);
 };
 
-const debounce = (func: Function, delay: number) => {
-  let timeoutId: any;
-  return (...args: any[]) => {
+const debounce = <T extends unknown[]>(func: (...args: T) => void, delay: number) => {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  return (...args: T) => {
     clearTimeout(timeoutId);
     timeoutId = setTimeout(() => {
-      func.apply(null, args);
+      func(...args);
     }, delay);
   };
 };

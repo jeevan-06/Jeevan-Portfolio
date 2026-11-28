@@ -96,7 +96,7 @@ export default function TunnelIntro({ text = "JEEVAN" }: { text?: string }) {
         powerPreference: "high-performance",
       });
     } catch {
-      setWebglOk(false);
+      queueMicrotask(() => setWebglOk(false));
       document.body.classList.remove("intro-active");
       return;
     }
@@ -484,11 +484,17 @@ export default function TunnelIntro({ text = "JEEVAN" }: { text?: string }) {
         ) : (
           <span className={styles.fallback}>{text}</span>
         )}
-        <h1 className={styles.srOnly}>{text} — Product Designer &amp; UX Consultant</h1>
+        <h1 className={styles.srOnly}>
+          {text} — Full Stack Developer &amp; Cybersecurity Engineering Student
+        </h1>
 
         <p className={styles.hint} aria-hidden="true">
           {t("intro.scroll")}
         </p>
+
+        <a href="#home" className={styles.skipBtn} aria-label="Skip intro to portfolio">
+          Skip Intro →
+        </a>
 
         {/* 01 ━━━━━━ 06 — you're entering the experience */}
         <div className={styles.progress} aria-hidden="true">

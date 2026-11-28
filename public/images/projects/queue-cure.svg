@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgQueue" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="55%" stop-color="#065F46" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <radialGradient id="glowMint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowCoral" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgQueue)" />
+  <circle cx="260" cy="210" r="220" fill="url(#glowMint)" />
+  <circle cx="560" cy="240" r="210" fill="url(#glowCoral)" />
+  <!-- Flow Timeline Capsules -->
+  <rect x="115" y="130" width="170" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.14" stroke="#6EE7B7" stroke-width="1.8" />
+  <circle cx="142" cy="152" r="9" fill="#34D399" />
+  <rect x="164" y="146" width="94" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.65" />
+
+  <rect x="515" y="130" width="170" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.14" stroke="#93C5FD" stroke-width="1.8" />
+  <circle cx="542" cy="152" r="9" fill="#60A5FA" />
+  <rect x="564" y="146" width="94" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.65" />
+
+  <rect x="115" y="276" width="170" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.14" stroke="#FDA4AF" stroke-width="1.8" />
+  <circle cx="142" cy="298" r="9" fill="#FB7185" />
+  <rect x="164" y="292" width="94" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.65" />
+
+  <rect x="515" y="276" width="170" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.14" stroke="#FDE047" stroke-width="1.8" />
+  <circle cx="542" cy="298" r="9" fill="#FACC15" />
+  <rect x="564" y="292" width="94" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.65" />
+
+  <!-- Central Medical Prism Cross -->
+  <circle cx="400" cy="225" r="88" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2" />
+  <rect x="386" y="177" width="28" height="96" rx="10" fill="#FFFFFF" />
+  <rect x="352" y="211" width="96" height="28" rx="10" fill="#FFFFFF" />
+  <!-- Pulse Wave -->
+  <path d="M292 225H342L356 198L374 252L390 212L404 235H508" stroke="#34D399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

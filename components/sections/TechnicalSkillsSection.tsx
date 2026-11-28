@@ -3,6 +3,7 @@
 import { useRef, useEffect } from "react";
 import { gsap } from "@/lib/gsap";
 import { sceneScrub } from "@/lib/scene";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import styles from "./TechnicalSkillsSection.module.css";
 
 const pages = [
@@ -119,6 +120,54 @@ const pages = [
   }
 ];
 
+function TiltCard({ skill }: { skill: { name: string; icon: string } }) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
+  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
+
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["15deg", "-15deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-15deg", "15deg"]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    const xPct = mouseX / width - 0.5;
+    const yPct = mouseY / height - 0.5;
+    x.set(xPct);
+    y.set(yPct);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <div className={`${styles.techCardWrapper} techCard`}>
+      <motion.div
+        className={styles.techCardInner}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: "preserve-3d",
+        }}
+      >
+        <div className={styles.techCardContent}>
+          <img src={skill.icon} alt={skill.name} className={styles.techIcon} />
+          <div className={styles.techName}>{skill.name}</div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 export default function TechnicalSkillsSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -126,9 +175,7 @@ export default function TechnicalSkillsSection() {
   useEffect(() => {
     if (!sectionRef.current || !trackRef.current) return;
 
-    let ctx = gsap.context(() => {
-      const numPages = pages.length;
-      
+    const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
           ...sceneScrub(sectionRef.current!),
@@ -136,22 +183,84 @@ export default function TechnicalSkillsSection() {
         }
       });
 
-      // Initial state setup
+      // Initial state setup for cards and titles
       gsap.set(".techCard", { opacity: 0, y: 30 });
-      gsap.set(".catTitle", { opacity: 0, y: "100px" });
-      gsap.set(".catTitle-0", { opacity: 1, y: "0px" });
       gsap.set(".techGrid-0 .techCard", { opacity: 1, y: 0 });
+      
+      pages.forEach((_, i) => {
+        const isVert = i % 2 === 0; // index 1 is horiz, index 2 is vert
+        
+        // Initial Title Positions
+        if (i === 0) {
+          gsap.set(`.catTitle-0`, { opacity: 1, x: 0, y: 0 });
+        } else {
+          gsap.set(`.catTitle-${i}`, { 
+            opacity: 0, 
+            x: isVert ? 0 : "100px", 
+            y: isVert ? "100px" : 0 
+          });
+        }
 
-      // Move the track horizontally
-      tl.to(trackRef.current, {
-        x: `-${(numPages - 1) * 100}vw`,
-        ease: "none",
-        duration: numPages - 1
-      }, 0);
+        // Initial Block Positions
+        if (i === 0) {
+          gsap.set(`.categoryBlock-0`, { x: 0, y: 0, scale: 1, opacity: 1 });
+        } else {
+          gsap.set(`.categoryBlock-${i}`, {
+            x: isVert ? 0 : "100vw",
+            y: isVert ? "100vh" : 0,
+            scale: 1,
+            opacity: 1
+          });
+        }
+      });
 
       pages.forEach((_, index) => {
-        // Animate tech cards on entrance
         if (index > 0) {
+          const prevIndex = index - 1;
+          const isVertical = index % 2 === 0;
+
+          // The spacing factor determines how much "empty space" exists in the timeline
+          // between transitions. A value of 1.8 gives a good balance of pause vs speed.
+          const spacing = 1.8; 
+          const startTime = (index - 1) * spacing;
+
+          // OUTGOING BLOCK (prevIndex)
+          tl.to(`.categoryBlock-${prevIndex}`, {
+            x: isVertical ? 0 : "-50vw", 
+            y: isVertical ? "-50vh" : 0, 
+            scale: 0.85,
+            opacity: 0,
+            filter: "blur(10px)",
+            duration: 1,
+            ease: "power2.inOut"
+          }, startTime);
+
+          // INCOMING BLOCK (index)
+          tl.to(`.categoryBlock-${index}`, {
+            x: 0,
+            y: 0,
+            duration: 1,
+            ease: "power2.inOut"
+          }, startTime);
+
+          // TITLE TRANSITIONS
+          tl.to(`.catTitle-${prevIndex}`, {
+            opacity: 0,
+            x: isVertical ? 0 : "-100px",
+            y: isVertical ? "-100px" : 0,
+            duration: 0.5,
+            ease: "power2.in"
+          }, startTime);
+
+          tl.to(`.catTitle-${index}`, {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            duration: 0.5,
+            ease: "power2.out"
+          }, startTime + 0.5);
+
+          // TECH CARD STAGGERED ENTRANCES
           const cards = gsap.utils.toArray(`.techGrid-${index} .techCard`);
           tl.to(cards, {
             y: 0,
@@ -159,22 +268,7 @@ export default function TechnicalSkillsSection() {
             stagger: 0.05,
             ease: "back.out(1.5)",
             duration: 0.4
-          }, index - 0.4); 
-        }
-
-        // Animate category titles fading and sliding
-        if (index > 0) {
-          tl.to(`.catTitle-${index}`, {
-            opacity: 1,
-            y: 0,
-            duration: 0.3
-          }, index - 0.3);
-
-          tl.to(`.catTitle-${index - 1}`, {
-            opacity: 0,
-            y: "-100px",
-            duration: 0.3
-          }, index - 0.3);
+          }, startTime + 0.6); 
         }
       });
 
@@ -213,10 +307,7 @@ export default function TechnicalSkillsSection() {
                     <h3 className={styles.groupTitle}>{group.name}</h3>
                     <div className={`${styles.techGrid} techGrid-${pageIdx}`}>
                       {group.skills.map((skill, skillIdx) => (
-                        <div key={skillIdx} className={`${styles.techCard} techCard`}>
-                          <img src={skill.icon} alt={skill.name} className={styles.techIcon} />
-                          <div className={styles.techName}>{skill.name}</div>
-                        </div>
+                        <TiltCard key={skillIdx} skill={skill} />
                       ))}
                     </div>
                   </div>

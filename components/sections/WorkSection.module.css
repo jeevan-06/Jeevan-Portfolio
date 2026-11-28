@@ -1,319 +1,354 @@
+/* ══════════════════════════════════════════════════════════════
+   WorkSection.module.css
+   Apple Keynote Horizontal Showcase + Interactive Project Dock
+   Pure White (#FFFFFF), Crisp Black (#111111), Soft Borders
+   ══════════════════════════════════════════════════════════════ */
+
 .wrap {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
+  min-height: 100svh;
   position: relative;
-  background-color: transparent;
-  color: #1a1a1a;
+  background: #ffffff;
+  color: #111111;
   overflow: hidden;
-  font-family: var(--font-ui), sans-serif;
+  font-family: var(--font-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 0 24px;
   box-sizing: border-box;
+  border-top: 1px solid #e5e5e5;
 }
 
-.wrap::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: #ffffff;
-  z-index: -1;
-  opacity: 0;
-  animation: fadeInBg linear forwards;
-  animation-timeline: view();
-  animation-range: cover 0% cover 20%;
-}
-
-@keyframes fadeInBg {
-  to { opacity: 1; }
-}
-
-/* ================= BACKGROUND SVG Z-LINE ================= */
-.zLineBg {
-  position: absolute;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 0; /* Behind projects */
-  pointer-events: none;
-  opacity: 0.15;
-}
-
-/* ================= INTRO TEXT ================= */
-.eyebrow {
-  position: absolute;
-  top: 10rem;
-  left: 4vw;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: #8c887f;
-  text-transform: uppercase;
-  font-weight: 500;
+/* ── Top Header Bar ───────────────────────────────────────── */
+.topBar {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 5vw;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-shrink: 0;
   z-index: 10;
 }
 
-.eyebrowSub {
-  margin-top: 1rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  line-height: 1.6;
-  font-weight: 400;
-}
-
-/* ================= PAIRS CONTAINER ================= */
-.zContainer {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #777777;
+  margin-bottom: 4px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  z-index: 5;
-  overflow: hidden;
-  perspective: 1600px;
+  gap: 8px;
 }
 
-.pairContainer {
-  position: absolute;
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4vw;
-  will-change: transform, opacity, clip-path;
-  transform-style: preserve-3d;
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2563eb;
 }
 
-/* ================= PROJECT CARDS ================= */
-.projectCard {
-  width: 35vw;
-  max-width: 600px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-  background: transparent;
-}
-
-/* Accessible focus state */
-.projectCard:focus-visible {
-  outline: 2px solid #c0392b;
-  outline-offset: 10px;
-}
-
-.projectVisual {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #f4f4f5;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-}
-
-.visualTextWrapper {
-  transform: scale(1);
-  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 80%;
-  height: 100%;
-}
-
-.visualText {
-  font-size: clamp(2rem, 3.5vw, 3.5rem);
+.sectionHeading {
+  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
   font-weight: 800;
+  line-height: 1.08;
   letter-spacing: -0.03em;
-  text-align: center;
-  line-height: 1;
-  color: #1a1a1a;
-  opacity: 0.15;
-}
-
-.visualCategory {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 1.5rem;
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-  color: #8c887f;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-.imageOverlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(26, 26, 26, 0.0);
-  transition: background 0.4s ease;
-}
-
-.projectMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.projectHeader {
-  display: flex;
-  justify-content: flex-start;
-  align-items: baseline;
-  border-bottom: 1px solid #e8e8ea;
-  padding-bottom: 0.5rem;
-}
-
-.projectNumber {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.8rem;
-  color: #8c887f;
-  font-weight: 600;
-}
-
-.projectTitle {
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  color: #111111;
   margin: 0;
-  transform: translateX(0);
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.projectCategory {
-  font-size: 0.7rem;
-  color: #c0392b;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 600;
-}
-
-.projectDesc {
-  font-size: 1rem;
-  color: #1a1a1a;
-  line-height: 1.6;
-}
-
-.projectLink {
+.counterBox {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #1a1a1a;
-  margin-top: 1rem;
-}
-
-.arrow {
-  transform: translateX(0);
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/* ================= HOVER INTERACTIONS ================= */
-.projectCard:hover .visualTextWrapper {
-  transform: scale(1.02);
-}
-
-.projectCard:hover .imageOverlay {
-  background: rgba(26, 26, 26, 0.03);
-}
-
-.projectCard:hover .projectTitle {
-  transform: translateX(8px);
-}
-
-.projectCard:hover .arrow {
-  transform: translateX(5px);
-}
-
-/* ================= FIXED PROGRESS UI ================= */
-.progressContainer {
-  position: absolute;
-  bottom: 4vw;
-  left: 4vw;
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  z-index: 20;
-}
-
-.progressCounter {
+  gap: 14px;
   font-family: var(--font-mono), monospace;
-  font-size: 0.8rem;
+}
+
+.counterText {
+  font-size: 0.85rem;
   font-weight: 700;
-  color: #1a1a1a;
-  display: flex;
-  align-items: baseline;
+  color: #111111;
+  letter-spacing: 0.06em;
 }
 
-.counterMask {
-  display: inline-flex;
-  height: 1.2em;
+.counterMuted {
+  color: #999999;
+}
+
+.progressTrack {
+  width: 110px;
+  height: 3px;
+  background: #e5e5e5;
+  border-radius: 999px;
   overflow: hidden;
-  vertical-align: bottom;
 }
 
-.counterNumbers {
+.progressFill {
+  height: 100%;
+  background: #111111;
+  border-radius: 999px;
+  transition: width 0.2s ease-out;
+}
+
+/* ── Horizontal Track Stage ───────────────────────────────── */
+.stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  color: #c0392b;
+  align-items: center;
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 0 22vw;
   will-change: transform;
 }
 
-.counterNumbers div {
-  height: 1.2em;
-  line-height: 1.2em;
+/* ── Individual Keynote Project Card ──────────────────────── */
+.card {
+  flex: 0 0 auto;
+  width: clamp(480px, 50vw, 700px);
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 22px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    opacity 0.35s ease;
+  opacity: 0.72;
+  transform: scale(0.94);
 }
 
-.counterTotal {
-  color: #1a1a1a;
-  margin-left: 0.2rem;
+.cardActive {
+  opacity: 1;
+  transform: scale(1);
+  border-color: #d4d4d4;
+  box-shadow:
+    0 24px 56px -16px rgba(0, 0, 0, 0.14),
+    0 6px 16px rgba(0, 0, 0, 0.04);
 }
 
-/* ================= MOBILE RESPONSIVENESS ================= */
+.cardActive:hover {
+  transform: translateY(-5px) scale(1);
+  border-color: #2563eb;
+  box-shadow: 0 28px 60px -16px rgba(37, 99, 235, 0.16);
+}
+
+.visualWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+}
+
+.visualImg {
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardActive:hover .visualImg {
+  transform: scale(1.03);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 6px 4px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cardTitleGroup {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cardNumber {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #111111;
+  margin: 0;
+}
+
+.githubLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #111111;
+  color: #ffffff;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.githubLink:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.arrowIcon {
+  transition: transform 0.2s ease;
+}
+
+.githubLink:hover .arrowIcon {
+  transform: translate(2px, -2px);
+}
+
+.cardDesc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #52525b;
+  margin: 0;
+}
+
+.stackRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.stackPill {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #3f3f46;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* ── Bottom Interactive Project Dock ──────────────────────── */
+.dockWrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: #f4f4f5;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.dockBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #52525b;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dockBtn:hover {
+  color: #111111;
+}
+
+.dockBtnActive {
+  background: #111111;
+  color: #ffffff;
+}
+
+.dockBtnActive:hover {
+  color: #ffffff;
+}
+
+/* ── Responsive (Tablet / Mobile Release to Vertical Stack) ─ */
 @media (max-width: 1000px) {
-  .eyebrow {
-    top: 6rem;
+  .wrap {
+    height: auto;
+    min-height: auto;
+    padding: 64px 20px;
+    gap: 28px;
   }
-  
-  .eyebrowSub {
+
+  .topBar {
+    padding: 0;
+  }
+
+  .counterBox,
+  .dockWrap {
     display: none;
   }
 
-  .zLineBg {
-    display: none; /* Hide SVG line on mobile as it's harder to track stacked layout */
+  .stage {
+    overflow: visible;
+    padding: 0;
   }
 
-  .pairContainer {
+  .track {
     flex-direction: column;
-    gap: 2rem;
-    padding-top: 6rem; /* Push down below eyebrow */
+    padding: 0;
+    gap: 24px;
+    width: 100%;
+    transform: none !important;
   }
 
-  .projectCard {
-    width: 85vw;
-    gap: 1rem;
-  }
-
-  .projectVisual {
-    aspect-ratio: 2 / 1; /* Shorter aspect ratio so two fit vertically */
-  }
-
-  .projectTitle {
-    font-size: 1.5rem;
-  }
-  
-  .projectDesc {
-    font-size: 0.9rem;
-    display: none; /* Hide desc on mobile so 2 cards fit nicely on screen */
-  }
-
-  /* Reduce hover effects on mobile */
-  .projectCard:hover .projectTitle,
-  .projectCard:hover .arrow {
+  .card {
+    width: 100%;
+    opacity: 1;
     transform: none;
   }
 }

@@ -234,11 +234,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("lang") as Lang | null;
-    if (saved === "en" || saved === "fr") {
-      setLangState(saved);
-      document.documentElement.lang = saved;
-    }
+    const frame = requestAnimationFrame(() => {
+      const saved = window.localStorage.getItem("lang") as Lang | null;
+      if (saved === "en" || saved === "fr") {
+        setLangState(saved);
+        document.documentElement.lang = saved;
+      }
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const setLang = (l: Lang) => {

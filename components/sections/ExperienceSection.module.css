@@ -1,125 +1,238 @@
+/* ══════════════════════════════════════════════════════════════
+   ExperienceSection.module.css
+   WebGL2 WarpCarousel + Synchronized Internship Details Panel
+   Light Editorial (#FAFAFA) matching Portfolio
+   ══════════════════════════════════════════════════════════════ */
+
 .viewport {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  height: 100%;
+  min-height: 100svh;
   background-color: #fafafa;
   color: #111111;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10vh 5vw;
+  padding: 32px 4vw;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-top: 1px solid #e5e5e5;
+  font-family: var(--font-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.carouselWrapper {
+.container {
+  position: relative;
+  z-index: 10;
   width: 100%;
-  max-width: 1000px;
+  max-width: 1340px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+/* ── Left Column: Heading, Active Internship Card & Tabs ──── */
+.leftColumn {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 18px;
+  min-width: 0;
 }
 
-.sectionHeader {
-    text-align: center;
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #666666;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2563eb;
 }
 
 .sectionTitle {
-    font-family: var(--font-ui);
-    font-size: clamp(3rem, 5vw, 5rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin-bottom: 0.5rem;
+  font-size: clamp(2.1rem, 3.2vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #111111;
+  margin: 0;
 }
 
-.sectionSubtitle {
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    letter-spacing: 0.1em;
-    color: #666;
-    text-transform: uppercase;
-}
-
-.cardContent {
+.detailCard {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 3rem;
-  background: #ffffff;
-  border-radius: 20px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.05);
-  width: 100%;
-  height: 100%;
-  border: 1px solid rgba(0,0,0,0.03);
+  gap: 12px;
+  min-height: 255px;
 }
 
-.sceneMarker {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.3em;
-  color: #ff3333;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
+.detailTop {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.sceneMarker::before, .sceneMarker::after {
+.detailCompany {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+.detailDate {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #52525b;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.detailRole {
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #111111;
+  margin: 0;
+}
+
+.stackRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stackPill {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #3f3f46;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.bulletList {
+  list-style: none;
+  padding: 0;
+  margin: 2px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bulletItem {
+  position: relative;
+  padding-left: 13px;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: #52525b;
+}
+
+.bulletItem::before {
   content: '';
-  display: block;
-  width: 20px;
-  height: 1px;
-  background-color: #ff3333;
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2563eb;
 }
 
-.company {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  letter-spacing: 0.1em;
-  color: #666;
-  margin-bottom: 0.5rem;
+/* Quick Selector Pills */
+.pillsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pillBtn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  color: #52525b;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pillBtn:hover {
+  border-color: #111111;
+  color: #111111;
+}
+
+.pillBtnActive {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.pillBtnActive:hover {
+  color: #ffffff;
+}
+
+.hint {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: #8c887f;
 }
 
-.role {
-  font-family: var(--font-ui);
-  font-size: clamp(2rem, 3.5vw, 3.5rem);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: #111;
-  margin-bottom: 1.5rem;
+/* ── Right Column: WebGL2 WarpCarousel Stage ──────────────── */
+.warpStage {
+  width: 100%;
+  height: 500px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.1);
 }
 
-.date {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  color: #555;
-  background: rgba(0,0,0,0.03);
-  padding: 0.4rem 1.2rem;
-  border-radius: 20px;
-  margin-bottom: 2rem;
-}
-
-.description {
-    font-family: var(--font-mono);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #444;
-    max-width: 600px;
-}
-
-@media (max-width: 768px) {
-  .cardContent {
-    padding: 2rem 1rem;
-  }
-  .role {
-    font-size: 1.8rem;
-  }
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
   .viewport {
-    padding-top: 15vh;
+    height: auto;
+    min-height: auto;
+    padding: 64px 20px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .warpStage {
+    height: 440px;
   }
 }

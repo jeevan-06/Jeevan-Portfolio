@@ -1,4 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
+import { scrollToHash } from '@/lib/lenis';
 import './GooeyNav.css';
 
 interface GooeyNavItem {
@@ -33,26 +34,26 @@ const GooeyNav = ({
   const textRef = useRef<HTMLSpanElement>(null);
   const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
 
-  const noise = (n = 1) => n / 2 - Math.random() * n;
-
-  const getXY = (distance: number, pointIndex: number, totalPoints: number) => {
-    const angle = ((360 + noise(8)) / totalPoints) * pointIndex * (Math.PI / 180);
-    return [distance * Math.cos(angle), distance * Math.sin(angle)];
-  };
-
-  const createParticle = (i: number, t: number, d: [number, number], r: number) => {
-    let rotate = noise(r / 10);
-    return {
-      start: getXY(d[0], particleCount - i, particleCount),
-      end: getXY(d[1] + noise(7), particleCount - i, particleCount),
-      time: t,
-      scale: 1 + noise(0.2),
-      color: colors[Math.floor(Math.random() * colors.length)],
-      rotate: rotate > 0 ? (rotate + r / 20) * 10 : (rotate - r / 20) * 10
-    };
-  };
-
   const makeParticles = (element: HTMLElement) => {
+    const noise = (n = 1) => n / 2 - Math.random() * n;
+
+    const getXY = (distance: number, pointIndex: number, totalPoints: number) => {
+      const angle = ((360 + noise(8)) / totalPoints) * pointIndex * (Math.PI / 180);
+      return [distance * Math.cos(angle), distance * Math.sin(angle)];
+    };
+
+    const createParticle = (i: number, t: number, d: [number, number], r: number) => {
+      const rotate = noise(r / 10);
+      return {
+        start: getXY(d[0], particleCount - i, particleCount),
+        end: getXY(d[1] + noise(7), particleCount - i, particleCount),
+        time: t,
+        scale: 1 + noise(0.2),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotate: rotate > 0 ? (rotate + r / 20) * 10 : (rotate - r / 20) * 10
+      };
+    };
+
     const d = particleDistances;
     const r = particleR;
     const bubbleTime = animationTime * 2 + timeVariance;
@@ -109,9 +110,13 @@ const GooeyNav = ({
     textRef.current.innerText = element.innerText;
   };
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, index: number) => {
-    e.preventDefault(); // added to prevent jumping for "#" hrefs in the demo
-    const liEl = e.currentTarget.parentElement;
+  const activateItem = (targetEl: HTMLAnchorElement, index: number) => {
+    const href = items[index]?.href;
+    if (href?.startsWith('#')) {
+      scrollToHash(href);
+    }
+
+    const liEl = targetEl.parentElement;
     if (activeIndex === index || !liEl) return;
 
     setActiveIndex(index);
@@ -125,7 +130,6 @@ const GooeyNav = ({
 
     if (textRef.current) {
       textRef.current.classList.remove('active');
-      // trigger reflow
       void textRef.current.offsetWidth;
       textRef.current.classList.add('active');
     }
@@ -135,14 +139,15 @@ const GooeyNav = ({
     }
   };
 
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, index: number) => {
+    e.preventDefault();
+    activateItem(e.currentTarget, index);
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLAnchorElement>, index: number) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      const liEl = e.currentTarget.parentElement;
-      if (liEl) {
-        // We reuse handleClick logic
-        handleClick({ currentTarget: e.currentTarget, preventDefault: e.preventDefault } as any, index);
-      }
+      activateItem(e.currentTarget, index);
     }
   };
 

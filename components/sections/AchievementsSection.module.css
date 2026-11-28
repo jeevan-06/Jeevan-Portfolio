@@ -1,0 +1,109 @@
+/* ══════════════════════════════════════════════════════════════
+   AchievementsSection.module.css
+   Ferris Wheel Achievement Gallery
+   Light Editorial (#FFFFFF) with scoped shadcn theme tokens
+   ══════════════════════════════════════════════════════════════ */
+
+.section {
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent-surface: #f4f4f5;
+  --accent-foreground: #111111;
+  --border: #e4e4e7;
+  --ring: #2563eb;
+  --chart-2: #2563eb;
+
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background: #ffffff;
+  color: #111111;
+  font-family: var(--font-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 5vw;
+  box-sizing: border-box;
+  border-top: 1px solid #e4e4e7;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #e4e4e7;
+  padding-bottom: 18px;
+}
+
+.pillBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #27272a;
+  margin-bottom: 10px;
+}
+
+.heading {
+  font-family: var(--font-ui), sans-serif;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #111111;
+  margin: 0;
+}
+
+.headerTag {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #52525b;
+  border: 1px solid #e4e4e7;
+  background: #fafafa;
+  border-radius: 999px;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+
+.galleryWrap {
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 40px 5vw;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
