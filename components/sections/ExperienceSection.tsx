@@ -6,6 +6,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { sceneScrub } from "@/lib/scene";
 import { getLenis } from "@/lib/lenis";
 import { WarpCarousel, type WarpCard } from "@/components/ui/warp-carousel";
+import ShatterType from "@/components/ui/ShatterType";
 import styles from "./ExperienceSection.module.css";
 
 interface ExperienceEntry {
@@ -175,7 +176,7 @@ export default function ExperienceSection() {
               <span className={styles.eyebrowDot} />
               03 / EXPERIENCE
             </div>
-            <h2 className={styles.sectionTitle}>Experience</h2>
+            <ShatterType text="Experience" as="h2" className={styles.sectionTitle} />
           </div>
 
           <div className={styles.detailCard}>

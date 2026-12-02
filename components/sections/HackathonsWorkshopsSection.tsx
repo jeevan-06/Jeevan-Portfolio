@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -9,12 +9,15 @@ import {
   BookOpen,
   Compass,
   Flame,
-  Pause,
-  Play,
   Sparkles,
   Star,
+  X,
 } from "lucide-react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import CircularCarousel, {
+  type CircularCarouselItem,
+} from "@/components/ui/CircularCarousel";
+import ShatterType from "@/components/ui/ShatterType";
 import styles from "./HackathonsWorkshopsSection.module.css";
 
 type LogoType =
@@ -44,6 +47,12 @@ interface HackathonStory {
   stack: string[];
 }
 
+interface WorkshopPhoto {
+  src: string;
+  alt: string;
+  label: string;
+}
+
 interface WorkshopPass {
   id: string;
   date: string;
@@ -55,6 +64,7 @@ interface WorkshopPass {
   takeaway: string;
   skills: string[];
   badge?: string;
+  photos?: WorkshopPhoto[];
 }
 
 const HACKATHON_STORIES: HackathonStory[] = [
@@ -165,7 +175,7 @@ const HACKATHON_STORIES: HackathonStory[] = [
 const WORKSHOP_PASSES: WorkshopPass[] = [
   {
     id: "LAB-01",
-    date: "JAN 2026",
+    date: "JAN 9, 2026",
     title: "Career-Ready Cybersecurity Workshop",
     org: "K7 Academy · UmagineTN 2026",
     stamp: "DISTINCTION",
@@ -175,34 +185,70 @@ const WORKSHOP_PASSES: WorkshopPass[] = [
     takeaway:
       "Completed an end-to-end applied cybersecurity project workshop covering threat analysis, defensive hardening, and practical assessment — earning Distinction.",
     skills: ["Threat Analysis", "Network Defense", "Security Assessment"],
+    photos: [
+      {
+        src: "/images/workshops/k7-certificate.jpg",
+        alt: "K7 Academy Certificate of Assessment for achieving Distinction at UmagineTN 2026",
+        label: "Distinction Certificate",
+      },
+      {
+        src: "/images/workshops/k7-session.jpg",
+        alt: "Live K7 Academy Cybersecurity Workshop session at UmagineTN 2026",
+        label: "UmagineTN 2026 Session",
+      },
+    ],
   },
   {
     id: "LAB-02",
-    date: "SEP 2025",
+    date: "SEP 1–3, 2025",
     title: "Secure App Dev with Spring Boot & JWT",
-    org: "SRMIST",
+    org: "SRMIST · Kattankulathur",
     stamp: "JWT VERIFIED",
     stampTone: "blue",
     logo: "srm",
     takeaway:
       "Implemented stateless authentication, role-based access guards, and token lifecycle validation inside layered Spring Boot backend architectures.",
     skills: ["Spring Boot", "JWT Auth", "Backend Security"],
+    photos: [
+      {
+        src: "/images/workshops/srmist-certificate.jpg",
+        alt: "SRMIST Certificate of Participation for Mastering Secure Application Development with Spring Boot and JWT Tokens",
+        label: "Participation Certificate",
+      },
+      {
+        src: "/images/workshops/srmist-session.jpg",
+        alt: "Live workshop session at SRM Institute of Science and Technology",
+        label: "SRMIST Lab Session",
+      },
+    ],
   },
   {
     id: "LAB-03",
-    date: "FEB 2025",
+    date: "FEB 22–23, 2025",
     title: "Mobile App Development",
-    org: "Kurukshetra '25 · Anna University",
+    org: "Kurukshetra '25 · CEG, Anna University",
     stamp: "NATIVE UI",
     stampTone: "crimson",
     logo: "anna",
     takeaway:
       "Trained in mobile-first component hierarchies, reactive state flows, and responsive gesture-friendly interface engineering.",
     skills: ["Mobile UI", "Reactive State", "App Workflows"],
+    photos: [
+      {
+        src: "/images/workshops/kurukshetra-certificate.jpg",
+        alt: "Kurukshetra '25 Certificate of Participation for Mobile App Development at CEG Anna University",
+        label: "Participation Certificate",
+      },
+      {
+        src: "/images/workshops/kurukshetra-group.jpg",
+        alt: "Mobile App Development workshop cohort at College of Engineering Guindy, Anna University",
+        label: "Workshop Cohort",
+      },
+    ],
   },
   {
     id: "LAB-04",
-    date: "JUN 2026",
+    date: "JUN 29, 2026",
     title: "Claude & Generative AI Mastermind",
     org: "Outskill",
     stamp: "GENAI LAB",
@@ -211,6 +257,18 @@ const WORKSHOP_PASSES: WorkshopPass[] = [
     takeaway:
       "Deep-dive into structured prompt engineering, reliable tool-use orchestration, and designing production-ready GenAI systems.",
     skills: ["Prompt Engineering", "Tool Orchestration", "GenAI Systems"],
+    photos: [
+      {
+        src: "/images/workshops/outskill-certificate.jpg",
+        alt: "Outskill Certificate of Completion for Claude and Gen AI Mastermind",
+        label: "Completion Certificate",
+      },
+      {
+        src: "/images/workshops/outskill-session.jpg",
+        alt: "Live coding session during the Claude and Gen AI Mastermind workshop",
+        label: "Live Workshop Session",
+      },
+    ],
   },
 ];
 
@@ -352,20 +410,22 @@ function BrandLogo({ type }: { type: LogoType }) {
 export default function HackathonsWorkshopsSection() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [storyIdx, setStoryIdx] = useState(0);
-  const [autoWalk, setAutoWalk] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const [openPassId, setOpenPassId] = useState<string>(WORKSHOP_PASSES[0].id);
+  const [activeWorkshopIdx, setActiveWorkshopIdx] = useState(0);
+  const [lightboxPhoto, setLightboxPhoto] = useState<WorkshopPhoto | null>(null);
 
-  const activeStory = HACKATHON_STORIES[storyIdx];
-  const reduced = prefersReducedMotion();
+  const activeStory = HACKATHON_STORIES[storyIdx] ?? HACKATHON_STORIES[0];
+  const activeWorkshop = WORKSHOP_PASSES[activeWorkshopIdx];
 
-  useEffect(() => {
-    if (!autoWalk || reduced) return;
-    const timer = window.setInterval(() => {
-      setStoryIdx((prev) => (prev + 1) % HACKATHON_STORIES.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [autoWalk, reduced]);
+  const hackathonItems = useMemo<CircularCarouselItem[]>(
+    () =>
+      HACKATHON_STORIES.map((story) => ({
+        src: story.image,
+        alt: `${story.title} — ${story.org}`,
+        title: story.title,
+        subtitle: `${story.org} · ${story.date}`,
+      })),
+    []
+  );
 
   useEffect(() => {
     if (!rootRef.current || prefersReducedMotion()) return;
@@ -389,20 +449,10 @@ export default function HackathonsWorkshopsSection() {
     return () => ctx.revert();
   }, []);
 
-  const handleTiltMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (reduced) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -ny * 10, ry: nx * 12 });
-  };
-
-  const resetTilt = () => setTilt({ rx: 0, ry: 0 });
-
   return (
     <div ref={rootRef} className={styles.wrapper}>
       {/* ═══════════════════════════════════════════════════════════
-          CHAPTER 1: HACKATHONS — 24-Hour Build Storyboard
+          CHAPTER 1: HACKATHONS — 3D Circular Carousel + Story Strip
           ═══════════════════════════════════════════════════════════ */}
       <section id="hackathons" className={styles.hackathonsSection}>
         <div className={styles.container}>
@@ -410,234 +460,100 @@ export default function HackathonsWorkshopsSection() {
             <div>
               <span className={styles.eyebrow}>
                 <Flame size={14} aria-hidden="true" />
-                06 / HACKATHONS · 24-HOUR BUILD STORYBOARD
+                06 / HACKATHONS · 3D CYLINDER SHOWCASE
               </span>
               <h2 className={styles.heading}>
-                Six Sprints.
-                <span className={styles.headingMuted}> Every Build Has a Story.</span>
+                <ShatterType text="Six Sprints." as="span" />{" "}
+                <span className={styles.headingMuted}>
+                  <ShatterType text="Every Build Has a Story." as="span" />
+                </span>
               </h2>
             </div>
 
-            <div className={styles.storyControls}>
-              <button
-                type="button"
-                onClick={() => setAutoWalk((v) => !v)}
-                className={styles.walkBtn}
-                aria-pressed={autoWalk}
-              >
-                {autoWalk ? (
-                  <Pause size={13} aria-hidden="true" />
-                ) : (
-                  <Play size={13} aria-hidden="true" />
-                )}
-                {autoWalk ? "Pause Journey" : "Play Journey"}
-              </button>
-              <button
-                type="button"
-                aria-label="Previous hackathon story"
-                onClick={() => {
-                  setAutoWalk(false);
-                  setStoryIdx(
-                    (prev) => (prev - 1 + HACKATHON_STORIES.length) % HACKATHON_STORIES.length
-                  );
-                }}
-                className={styles.navCircle}
-              >
-                <ArrowLeft size={15} />
-              </button>
-              <button
-                type="button"
-                aria-label="Next hackathon story"
-                onClick={() => {
-                  setAutoWalk(false);
-                  setStoryIdx((prev) => (prev + 1) % HACKATHON_STORIES.length);
-                }}
-                className={styles.navCircleDark}
-              >
-                <ArrowRight size={15} />
-              </button>
+            <div className={styles.passportBadge}>
+              <Compass size={15} aria-hidden="true" />
+              <span>Drag, click, or hover the 3D cylinder · {HACKATHON_STORIES.length} Sprints</span>
             </div>
           </header>
 
-          {/* Chronological Story Track */}
-          <div className={styles.storyTrack} role="tablist" aria-label="Hackathon chapters">
-            <div
-              className={styles.storyTrackFill}
-              style={{
-                width: `${((storyIdx + 1) / HACKATHON_STORIES.length) * 100}%`,
-                backgroundColor: activeStory.accent,
-              }}
-            />
-            {HACKATHON_STORIES.map((item, idx) => {
-              const isActive = idx === storyIdx;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => {
-                    setAutoWalk(false);
-                    setStoryIdx(idx);
-                  }}
-                  className={`${styles.trackNode} ${isActive ? styles.trackNodeActive : ""}`}
-                  style={{ "--node-accent": item.accent } as React.CSSProperties}
-                >
-                  <span className={styles.trackDot} />
-                  <span className={styles.trackYear}>{item.date}</span>
-                  <span className={styles.trackName}>{item.title}</span>
-                </button>
-              );
-            })}
-          </div>
+          {/* Side-by-Side: Left 3D CircularCarousel + Right Synced Details */}
+          <div className={styles.hackathonSplit}>
+            <div className={styles.circularStage}>
+              <CircularCarousel
+                items={hackathonItems}
+                preset="cylinder"
+                intro="rise"
+                cardWidth={340}
+                aspectRatio={1.28}
+                gap={26}
+                perspective={2100}
+                speed={12}
+                autoplay="drift"
+                fadeColor="#ffffff"
+                cornerRadius={16}
+                captions
+                onChange={(idx) => setStoryIdx(idx)}
+              />
+            </div>
 
-          {/* Two-Panel Story Stage */}
-          <div
-            className={styles.storyStage}
-            style={{ "--story-accent": activeStory.accent } as React.CSSProperties}
-          >
-            <div className={styles.storyLeft}>
+            <div
+              className={styles.storyStrip}
+              style={{ "--story-accent": activeStory.accent } as React.CSSProperties}
+            >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStory.id}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
-                  className={styles.narrativeCol}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.24, ease: "easeOut" }}
+                  className={styles.storyStripInner}
                 >
-                  <div className={styles.narrativeTop}>
-                    <span className={styles.chapterNum}>
-                      CHAPTER {activeStory.id} / 0{HACKATHON_STORIES.length}
-                    </span>
-                    <span className={styles.chapterOrg}>
-                      {activeStory.org} · {activeStory.date}
-                    </span>
+                  <div className={styles.storyStripTop}>
+                    <div className={styles.storyStripBrand}>
+                      <div className={styles.passLogo}>
+                        <BrandLogo type={activeStory.logo} />
+                      </div>
+                      <div>
+                        <span className={styles.chapterNum}>
+                          SPRINT {activeStory.id} · {activeStory.org} · {activeStory.date}
+                        </span>
+                        <h3 className={styles.storyStripTitle}>{activeStory.title}</h3>
+                      </div>
+                    </div>
                   </div>
 
-                  <h3 className={styles.narrativeTitle}>{activeStory.title}</h3>
-
-                  <div className={styles.beatsTimeline}>
-                    <motion.div
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.28, delay: 0.04, ease: "easeOut" }}
-                      className={styles.beatCard}
-                    >
+                  <div className={styles.storyBeatsCol}>
+                    <div className={styles.beatCard}>
                       <span className={styles.beatLabel}>01 · THE SPARK</span>
                       <p className={styles.beatText}>{activeStory.spark}</p>
-                    </motion.div>
-
-                    <motion.div
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.28, delay: 0.12, ease: "easeOut" }}
-                      className={styles.beatCard}
-                    >
+                    </div>
+                    <div className={styles.beatCard}>
                       <span className={styles.beatLabel}>02 · THE BUILD</span>
                       <p className={styles.beatText}>{activeStory.build}</p>
-                    </motion.div>
-
-                    <motion.div
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.28, delay: 0.2, ease: "easeOut" }}
-                      className={styles.beatCard}
-                    >
+                    </div>
+                    <div className={styles.beatCard}>
                       <span className={styles.beatLabel}>03 · THE OUTCOME</span>
                       <p className={styles.beatText}>{activeStory.outcome}</p>
-                    </motion.div>
+                    </div>
+                  </div>
+
+                  <div className={styles.schematicStack}>
+                    {activeStory.stack.map((tech) => (
+                      <span key={tech} className={styles.skillPill}>
+                        {tech}
+                      </span>
+                    ))}
                   </div>
                 </motion.div>
               </AnimatePresence>
-            </div>
-
-            {/* Right: 3D Pointer-Tilt Visual Stage + Motion Graphics HUD */}
-            <div
-              className={styles.schematicWrap}
-              onPointerMove={handleTiltMove}
-              onPointerLeave={resetTilt}
-            >
-              <div
-                className={styles.schematicCard}
-                style={{
-                  transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                }}
-              >
-                <div className={styles.schematicHeader}>
-                  <div className={styles.schematicBrand}>
-                    <BrandLogo type={activeStory.logo} />
-                    <span>{activeStory.tag}</span>
-                  </div>
-                  <span className={styles.schematicLive}>
-                    <span className={styles.schematicDot} />
-                    STORY {activeStory.id}
-                  </span>
-                </div>
-
-                <div className={styles.visualFrame}>
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeStory.image}
-                      initial={{ opacity: 0, scale: 1.06 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.45, ease: "easeOut" }}
-                      className={styles.visualImgWrap}
-                    >
-                      <Image
-                        src={activeStory.image}
-                        alt={activeStory.title}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 480px"
-                        style={{ objectFit: "cover" }}
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-
-                  {/* Animated Motion Graphics HUD Overlay */}
-                  <div className={styles.hudOverlay} aria-hidden="true">
-                    <div className={styles.hudCornerTL} />
-                    <div className={styles.hudCornerBR} />
-                    {!reduced && <div className={styles.hudScanBeam} />}
-                    <svg viewBox="0 0 80 80" className={styles.hudOrbital}>
-                      <circle
-                        cx="40"
-                        cy="40"
-                        r="32"
-                        fill="none"
-                        stroke={activeStory.accent}
-                        strokeWidth="1.2"
-                        strokeDasharray="6 8"
-                      />
-                      <circle
-                        cx="40"
-                        cy="40"
-                        r="20"
-                        fill="none"
-                        stroke="#ffffff"
-                        strokeOpacity="0.4"
-                        strokeWidth="1"
-                      />
-                    </svg>
-                  </div>
-                </div>
-
-                <div className={styles.schematicStack}>
-                  {activeStory.stack.map((tech) => (
-                    <span key={tech} className={styles.schematicPill}>
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          CHAPTER 2: WORKSHOPS — Engineering Passport & Lab Notebook
+          CHAPTER 2: WORKSHOPS — Interactive Split Lab Gallery
           ═══════════════════════════════════════════════════════════ */}
       <section id="workshops" className={styles.workshopsSection}>
         <div className={styles.container}>
@@ -645,115 +561,215 @@ export default function HackathonsWorkshopsSection() {
             <div>
               <span className={styles.eyebrowLight}>
                 <BookOpen size={14} aria-hidden="true" />
-                07 / WORKSHOPS · ENGINEERING PASSPORT
+                07 / WORKSHOPS · LABS &amp; MASTERMINDS
               </span>
               <h2 className={styles.heading}>
-                Lab Notebook &amp;
-                <span className={styles.headingMuted}> Field Stamps.</span>
+                <ShatterType text="Hands-On Labs &" as="span" />{" "}
+                <span className={styles.headingMuted}>
+                  <ShatterType text="Verified Workshops." as="span" />
+                </span>
               </h2>
             </div>
 
             <div className={styles.passportBadge}>
               <Compass size={15} aria-hidden="true" />
-              <span>0{WORKSHOP_PASSES.length} Verified Labs · Click any pass for field notes</span>
+              <span>
+                0{activeWorkshopIdx + 1} / 0{WORKSHOP_PASSES.length} · Click any photo to
+                zoom
+              </span>
             </div>
           </header>
 
-          <div className={styles.labSpread} data-lab-spread="true">
-            {WORKSHOP_PASSES.map((pass) => {
-              const isOpen = pass.id === openPassId;
-              return (
-                <article
-                  key={pass.id}
-                  data-lab-pass="true"
-                  className={`${styles.labPass} ${isOpen ? styles.labPassOpen : ""}`}
-                >
+          <div className={styles.workshopSplit} data-lab-spread="true">
+            {/* Left Rail: 4 Interactive Workshop Selectors */}
+            <div className={styles.workshopRail} role="tablist" aria-label="Workshops">
+              {WORKSHOP_PASSES.map((pass, idx) => {
+                const isSelected = idx === activeWorkshopIdx;
+                return (
                   <button
+                    key={pass.id}
                     type="button"
-                    onClick={() => setOpenPassId(pass.id)}
-                    className={styles.labPassBtn}
-                    aria-expanded={isOpen}
+                    role="tab"
+                    aria-selected={isSelected}
+                    data-lab-pass="true"
+                    onClick={() => setActiveWorkshopIdx(idx)}
+                    className={`${styles.railCard} ${
+                      isSelected ? styles.railCardActive : ""
+                    }`}
                   >
-                    <div className={styles.passTop}>
-                      <div className={styles.passMetaLeft}>
-                        <span className={styles.passSerial}>{pass.id}</span>
-                        <span className={styles.passDate}>{pass.date}</span>
-                      </div>
-                      <motion.span
-                        key={`${pass.id}-${isOpen ? "open" : "closed"}`}
-                        initial={isOpen ? { scale: 1.35, rotate: -14, opacity: 0.7 } : false}
-                        animate={{ scale: 1, rotate: -5, opacity: 1 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
-                        className={`${styles.inkStamp} ${
-                          pass.stampTone === "gold"
-                            ? styles.stampGold
-                            : pass.stampTone === "blue"
-                              ? styles.stampBlue
-                              : pass.stampTone === "crimson"
-                                ? styles.stampCrimson
-                                : styles.stampInk
-                        }`}
-                      >
-                        {pass.stamp}
-                      </motion.span>
+                    <div className={styles.railTop}>
+                      <span className={styles.railIndex}>0{idx + 1}</span>
+                      <span className={styles.railDate}>{pass.date}</span>
                     </div>
 
-                    <div className={styles.passMain}>
+                    <div className={styles.railMain}>
                       <div className={styles.passLogo}>
                         <BrandLogo type={pass.logo} />
                       </div>
-                      <div className={styles.passTitleBlock}>
-                        <h3 className={styles.passTitle}>{pass.title}</h3>
-                        <span className={styles.passOrg}>{pass.org}</span>
+                      <div className={styles.railText}>
+                        <h3 className={styles.railTitle}>{pass.title}</h3>
+                        <span className={styles.railOrg}>{pass.org}</span>
                       </div>
                     </div>
 
                     {pass.badge && (
                       <div className={styles.distinctionRow}>
-                        <Star size={12} fill="currentColor" aria-hidden="true" />
+                        <Star size={11} fill="currentColor" aria-hidden="true" />
                         <span>{pass.badge}</span>
                       </div>
                     )}
                   </button>
+                );
+              })}
+            </div>
 
-                  <div className={styles.perforation} aria-hidden="true" />
+            {/* Right Stage: Visual Spotlight + Certificate & Live Session Photos */}
+            <div className={styles.workshopSpotlight}>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeWorkshop.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.28, ease: "easeOut" }}
+                  className={styles.spotlightInner}
+                >
+                  <div className={styles.spotlightHead}>
+                    <div>
+                      <span className={styles.spotlightMeta}>
+                        {activeWorkshop.id} · {activeWorkshop.org} · {activeWorkshop.date}
+                      </span>
+                      <h3 className={styles.spotlightTitle}>{activeWorkshop.title}</h3>
+                    </div>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen ? (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: "easeOut" }}
-                        className={styles.fieldNoteWrap}
-                      >
-                        <div className={styles.fieldNote}>
-                          <span className={styles.fieldNoteLabel}>
-                            <Sparkles size={11} aria-hidden="true" />
-                            FIELD NOTE
-                          </span>
-                          <p className={styles.fieldNoteText}>{pass.takeaway}</p>
-                          <div className={styles.skillPills}>
-                            {pass.skills.map((skill) => (
-                              <span key={skill} className={styles.skillPill}>
-                                {skill}
-                              </span>
-                            ))}
+                    <motion.span
+                      initial={{ scale: 1.28, rotate: -12, opacity: 0.7 }}
+                      animate={{ scale: 1, rotate: -4, opacity: 1 }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                      className={`${styles.inkStamp} ${
+                        activeWorkshop.stampTone === "gold"
+                          ? styles.stampGold
+                          : activeWorkshop.stampTone === "blue"
+                            ? styles.stampBlue
+                            : activeWorkshop.stampTone === "crimson"
+                              ? styles.stampCrimson
+                              : styles.stampInk
+                      }`}
+                    >
+                      {activeWorkshop.stamp}
+                    </motion.span>
+                  </div>
+
+                  {activeWorkshop.photos && activeWorkshop.photos.length > 0 && (
+                    <div className={styles.spotlightGallery}>
+                      {activeWorkshop.photos.map((photo, pIdx) => (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() => setLightboxPhoto(photo)}
+                          className={`${styles.spotlightPhotoBtn} ${
+                            pIdx === 0 ? styles.spotlightPhotoPrimary : ""
+                          }`}
+                          aria-label={`Zoom ${photo.label}`}
+                        >
+                          <div className={styles.spotlightPhotoWrap}>
+                            <Image
+                              src={photo.src}
+                              alt={photo.alt}
+                              fill
+                              sizes="(max-width: 1024px) 90vw, 420px"
+                              style={{ objectFit: "cover" }}
+                            />
                           </div>
-                        </div>
-                      </motion.div>
-                    ) : (
-                      <div className={styles.passCollapsedHint}>
-                        <span>Open field note →</span>
-                      </div>
-                    )}
-                  </AnimatePresence>
-                </article>
-              );
-            })}
+                          <span className={styles.spotlightPhotoTag}>
+                            <Sparkles size={11} aria-hidden="true" />
+                            {photo.label}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <p className={styles.spotlightDesc}>{activeWorkshop.takeaway}</p>
+
+                  <div className={styles.spotlightFoot}>
+                    <div className={styles.skillPills}>
+                      {activeWorkshop.skills.map((skill) => (
+                        <span key={skill} className={styles.skillPill}>
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className={styles.spotlightNav}>
+                      <button
+                        type="button"
+                        aria-label="Previous workshop"
+                        onClick={() =>
+                          setActiveWorkshopIdx(
+                            (prev) =>
+                              (prev - 1 + WORKSHOP_PASSES.length) %
+                              WORKSHOP_PASSES.length
+                          )
+                        }
+                        className={styles.navCircle}
+                      >
+                        <ArrowLeft size={14} />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next workshop"
+                        onClick={() =>
+                          setActiveWorkshopIdx(
+                            (prev) => (prev + 1) % WORKSHOP_PASSES.length
+                          )
+                        }
+                        className={styles.navCircleDark}
+                      >
+                        <ArrowRight size={14} />
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </section>
+
+      {lightboxPhoto && (
+        <div
+          className={styles.lightboxBackdrop}
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxPhoto.label}
+          onClick={() => setLightboxPhoto(null)}
+        >
+          <div
+            className={styles.lightboxContent}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxPhoto(null)}
+              className={styles.lightboxClose}
+              aria-label="Close image preview"
+            >
+              <X size={18} />
+            </button>
+            <div className={styles.lightboxImgWrap}>
+              <Image
+                src={lightboxPhoto.src}
+                alt={lightboxPhoto.alt}
+                fill
+                sizes="90vw"
+                style={{ objectFit: "contain" }}
+              />
+            </div>
+            <p className={styles.lightboxCaption}>{lightboxPhoto.label}</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

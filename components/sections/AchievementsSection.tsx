@@ -8,6 +8,7 @@ import {
   FerrisWheelGallery,
   type FerrisWheelItem,
 } from "@/components/ui/ferris-wheel-gallery";
+import ShatterType from "@/components/ui/ShatterType";
 import styles from "./AchievementsSection.module.css";
 
 const ACHIEVEMENTS: FerrisWheelItem[] = [
@@ -16,8 +17,9 @@ const ACHIEVEMENTS: FerrisWheelItem[] = [
     title: "Top Performer",
     discipline: "IndiWebPros",
     year: "2026",
-    alt: "Top Performer recognition trophy and Full Stack Development excellence visual",
-    src: "/images/achievements/indiwebpros-top.jpg",
+    alt: "IndiWebPros Top Performer official badge",
+    src: "/images/achievements/indiwebpros-top.png",
+    fit: "contain",
     description:
       "Recognized for outstanding participation, communication, active learning, and consistent performance in the Full Stack Development Internship.",
   },
@@ -26,8 +28,9 @@ const ACHIEVEMENTS: FerrisWheelItem[] = [
     title: "Campus Mantri",
     discipline: "GeeksforGeeks",
     year: "2026",
-    alt: "GeeksforGeeks Campus Mantri leadership and technical outreach visual",
-    src: "/images/achievements/gfg-mantri.jpg",
+    alt: "GeeksforGeeks Campus Mantri official program badge",
+    src: "/images/achievements/gfg-mantri.png",
+    fit: "contain",
     description:
       "Selected for student community engagement, coding mentorship, and technical outreach across campus.",
   },
@@ -36,8 +39,9 @@ const ACHIEVEMENTS: FerrisWheelItem[] = [
     title: "Arcade Facilitator",
     discipline: "Google Cloud",
     year: "2026",
-    alt: "Google Cloud Arcade Facilitator milestone and cloud labs visual",
+    alt: "Google Cloud The Arcade Facilitator Program official badge",
     src: "/images/achievements/gcp-arcade.jpg",
+    fit: "contain",
     description:
       "Selected to facilitate and support Google Cloud learning activities, labs, and developer growth.",
   },
@@ -46,8 +50,9 @@ const ACHIEVEMENTS: FerrisWheelItem[] = [
     title: "Smart India Hackathon",
     discipline: "MoE & AICTE",
     year: "2025",
-    alt: "Smart India Hackathon 2025 national-level innovation challenge visual",
-    src: "/images/achievements/sih-2025.jpg",
+    alt: "Smart India Hackathon 2025 official emblem",
+    src: "/images/achievements/sih-2025.png",
+    fit: "contain",
     description:
       "Participated in a national-level innovation challenge as a team member building civic solutions.",
   },
@@ -83,12 +88,12 @@ export default function AchievementsSection() {
     <section ref={sectionRef} id="achievements" className={styles.section}>
       <div className={styles.inner}>
         <header className={styles.header}>
-          <div>
+          <div className={styles.titleStack}>
             <div className={styles.pillBadge}>
               <Trophy size={13} aria-hidden="true" />
               05 / RECOGNITIONS &amp; HONORS
             </div>
-            <h2 className={styles.heading}>Achievement Wheel</h2>
+            <ShatterType text="Achievement Wheel" as="h2" className={styles.heading} />
           </div>
           <span className={styles.headerTag}>4 Milestones · Drag or Scroll</span>
         </header>

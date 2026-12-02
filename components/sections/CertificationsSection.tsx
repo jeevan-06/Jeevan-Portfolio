@@ -4,10 +4,38 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Award, Eye, ShieldCheck } from "lucide-react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
-import FlexCarousel, { type FlexCarouselItem } from "@/components/ui/FlexCarousel";
+import PictureRailGallery, {
+  type PictureFrameStyle,
+  type PictureRailItem,
+} from "@/components/ui/picture-rail-gallery";
+import ShatterType from "@/components/ui/ShatterType";
 import { type CertificationItem } from "./CertificationCard";
 import CertificatePreviewModal from "./CertificatePreviewModal";
 import styles from "./CertificationsSection.module.css";
+
+const GALLERY_LIGHT_TOKENS = {
+  "--background": "#f8fafc",
+  "--foreground": "#111111",
+  "--card": "#ffffff",
+  "--card-foreground": "#111111",
+  "--muted": "#f1f5f9",
+  "--muted-foreground": "#64748b",
+  "--border": "#e2e8f0",
+  "--ring": "#2563eb",
+  "--chart-2": "#16a34a",
+  "--color-background": "#f8fafc",
+  "--color-foreground": "#111111",
+  "--color-card": "#ffffff",
+  "--color-card-foreground": "#111111",
+  "--color-muted": "#f1f5f9",
+  "--color-muted-foreground": "#64748b",
+  "--color-border": "#e2e8f0",
+  "--color-ring": "#2563eb",
+  "--color-chart-2": "#16a34a",
+} as React.CSSProperties;
+
+const FRAME_CYCLE: PictureFrameStyle[] = ["black", "oak", "white", "black", "oak", "white"];
+const DROP_CYCLE = [0.02, 0.08, -0.02, 0.09, 0.03, 0.06];
 
 const CREDLY_PROFILE_URL = "https://www.credly.com/users/jeevankumar-m.5fbe9e1b";
 
@@ -145,13 +173,25 @@ export default function CertificationsSection() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(null);
 
-  const carouselItems = useMemo<FlexCarouselItem[]>(
+  const galleryItems = useMemo<PictureRailItem[]>(
     () =>
-      CERTIFICATES.map((cert) => ({
-        src: cert.image || "/images/certifications/coursera-amazon-fullstack.jpg",
-        alt: `${cert.title} certificate by ${cert.issuer}`,
+      CERTIFICATES.map((cert, idx) => ({
+        id: cert.id,
         title: cert.title,
-        subtitle: `${cert.issuer} · ${cert.issueDate}`,
+        artist: cert.issuer,
+        year: cert.issueDate,
+        image: cert.image || "/images/certifications/coursera-amazon-fullstack.jpg",
+        aspect: 1.32,
+        frame: FRAME_CYCLE[idx % FRAME_CYCLE.length],
+        mat: idx % 2 === 0,
+        drop: DROP_CYCLE[idx % DROP_CYCLE.length] ?? 0,
+        tag: cert.category,
+        details: [
+          `Issuer: ${cert.issuer}`,
+          `Issued: ${cert.issueDate}`,
+          `Domain: ${cert.category}`,
+          ...(cert.credentialId ? [`Credential ID: ${cert.credentialId}`] : []),
+        ],
       })),
     []
   );
@@ -209,31 +249,32 @@ export default function CertificationsSection() {
         <header className={styles.header}>
           <span className={styles.eyebrow}>CERTIFICATIONS / VERIFIED LEARNING</span>
           <h2 ref={headingRef} className={styles.heading}>
-            Knowledge Earned. Skills Verified.
+            <ShatterType text="Knowledge Earned. Skills Verified." as="span" />
           </h2>
           <div ref={underlineRef} className={styles.headingUnderline} aria-hidden="true" />
           <p ref={subtitleRef} className={styles.subtitle}>
-            Explore verified course certificates in the liquid-lens carousel above, and
-            browse Credly &amp; security badges gliding below.
+            Brush along the gallery rail to illuminate a certificate, slide frames
+            horizontally, or click any frame to lift and flip it for credential details.
           </p>
         </header>
 
-        {/* ── Certificates Only: FlexCarousel ────────────────────── */}
-        <div className={styles.carouselStage}>
-          <FlexCarousel
-            items={carouselItems}
-            preset="liquid"
-            intro="rise"
-            cardHeight={0.54}
-            gap={18}
-            radius={14}
-            squeeze={0.2}
+        {/* ── Certificates Only: PictureRailGallery ───────────────── */}
+        <div className="w-full rounded-2xl border border-slate-200/80 bg-[#f8fafc] shadow-sm overflow-hidden">
+          <PictureRailGallery
+            items={galleryItems}
+            caption="Brush along the rail to light a certificate, slide it, or click to lift and see the back."
             autoplay
-            interval={3.2}
-            captureWheel={false}
-            focusOnClick
-            captions
-            onChange={(idx) => setActiveIdx(idx)}
+            interval={3000}
+            style={GALLERY_LIGHT_TOKENS}
+            labels={{
+              front: "Certificate",
+              back: "Details",
+              close: "Close",
+              open: "Click to lift & flip",
+            }}
+            onActiveChange={(idx) => {
+              if (idx !== null) setActiveIdx(idx);
+            }}
           />
         </div>
 

@@ -10,12 +10,12 @@
   z-index: 7;
   width: 100%;
   min-height: 100svh;
-  background: #ffffff;
+  background: #f8fafc;
   color: #111111;
   font-family: var(--font-ui), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-  padding: 96px 5vw 96px;
+  padding: 128px 5vw 120px;
   box-sizing: border-box;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid #e2e8f0;
 }
 
 .container {

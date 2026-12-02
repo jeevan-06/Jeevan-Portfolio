@@ -11,6 +11,7 @@ export interface FerrisWheelItem {
   year?: string | number;
   discipline?: string;
   description?: string;
+  fit?: "cover" | "contain";
 }
 
 type DivProps = React.ComponentProps<"div">;
@@ -63,7 +64,9 @@ function Photo({ item, thumbnail = false }: { item: FerrisWheelItem; thumbnail?:
           onLoad={() => setShown(item.src)}
           onError={() => setFailed(item.src)}
           data-photo-state={pending ? "loading" : "ready"}
-          className={`absolute inset-0 size-full object-cover ${
+          className={`absolute inset-0 size-full ${
+            item.fit === "contain" ? "object-contain bg-white p-3" : "object-cover"
+          } ${
             pending
               ? "opacity-0"
               : loading === item.src
@@ -354,7 +357,7 @@ export function FerrisWheelGallery({
               tabIndex={0}
               aria-label="Browse the collection"
               aria-describedby={helpId}
-              className={`relative mx-auto w-full max-w-[380px] select-none overflow-hidden rounded-3xl pb-4 @min-[600px]/ferris:max-w-none ${focusRing}`}
+              className={`relative mx-auto w-full max-w-[360px] select-none overflow-hidden rounded-3xl pb-3 @min-[600px]/ferris:max-w-[440px] ${focusRing}`}
               style={{ touchAction: "none" }}
               onPointerDown={(event) => {
                 if (!event.isPrimary || event.button !== 0) return;
@@ -536,7 +539,7 @@ export function FerrisWheelGallery({
             id={labelId}
             className="grid grid-cols-[1.35fr_1fr] items-center gap-5 @min-[600px]/ferris:grid-cols-1 @min-[600px]/ferris:gap-5"
           >
-            <div className="relative aspect-[1.8] min-w-0 overflow-hidden rounded-xl bg-muted @min-[600px]/ferris:aspect-[1.15]">
+            <div className="relative aspect-[1.8] min-w-0 overflow-hidden rounded-xl bg-muted @min-[600px]/ferris:aspect-[1.45]">
               {previous && view.previous !== view.index && (
                 <div
                   ref={previousRef}

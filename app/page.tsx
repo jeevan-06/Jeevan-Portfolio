@@ -8,6 +8,7 @@ import AchievementsSection from "@/components/sections/AchievementsSection";
 import CertificationsSection from "@/components/sections/CertificationsSection";
 import HackathonsWorkshopsSection from "@/components/sections/HackathonsWorkshopsSection";
 import ConnectSection from "@/components/sections/ConnectSection";
+import PortfolioFooter from "@/components/sections/PortfolioFooter";
 
 
 /*
@@ -64,6 +65,8 @@ export default function Home() {
         <HackathonsWorkshopsSection />
 
         <ConnectSection />
+
+        <PortfolioFooter />
       </main>
     </>
   );

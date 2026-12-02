@@ -4,6 +4,7 @@ import { useRef, useEffect } from "react";
 import { gsap } from "@/lib/gsap";
 import { sceneScrub } from "@/lib/scene";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import ShatterType from "@/components/ui/ShatterType";
 import styles from "./TechnicalSkillsSection.module.css";
 
 const pages = [
@@ -291,7 +292,7 @@ export default function TechnicalSkillsSection() {
                 className={`${styles.categoryTitle} catTitle catTitle-${idx}`}
                 style={{ whiteSpace: 'pre-line' }}
               >
-                {page.title}
+                <ShatterType text={page.title} as="div" />
               </div>
             ))}
           </div>
