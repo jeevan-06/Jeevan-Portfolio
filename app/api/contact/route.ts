@@ -70,7 +70,8 @@ export async function POST(request: Request) {
     }
   }
 
-  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
+  const web3FormsKey =
+    process.env.WEB3FORMS_ACCESS_KEY?.trim() || "c7227e6a-06f0-4b22-b9fb-b738be029acd";
   if (web3FormsKey) {
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
