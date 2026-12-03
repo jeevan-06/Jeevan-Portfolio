@@ -7,6 +7,7 @@ import { sceneScrub } from "@/lib/scene";
 import { getLenis } from "@/lib/lenis";
 import { WarpCarousel, type WarpCard } from "@/components/ui/warp-carousel";
 import ShatterType from "@/components/ui/ShatterType";
+import { SignalNode } from "@/components/providers/SignalProvider";
 import styles from "./ExperienceSection.module.css";
 
 interface ExperienceEntry {
@@ -175,11 +176,21 @@ export default function ExperienceSection() {
             <div className={styles.eyebrow}>
               <span className={styles.eyebrowDot} />
               03 / EXPERIENCE
+              <SignalNode id="exp-spine" color="purple" label="Timeline Signal" className="ml-1" />
             </div>
             <ShatterType text="Experience" as="h2" className={styles.sectionTitle} />
           </div>
 
-          <div className={styles.detailCard}>
+          <div className={styles.detailCard} data-signal-cursor="Timeline">
+            <div
+              aria-hidden="true"
+              className="mb-3 h-[2px] w-full overflow-hidden rounded-full bg-black/10"
+            >
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-red-500 via-blue-500 to-purple-600 transition-all duration-500 motion-reduce:transition-none"
+                style={{ width: `${((activeIndex + 1) / EXPERIENCES.length) * 100}%` }}
+              />
+            </div>
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.id}

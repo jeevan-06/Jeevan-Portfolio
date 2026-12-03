@@ -5,6 +5,7 @@ import { gsap } from "@/lib/gsap";
 import { sceneScrub } from "@/lib/scene";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import ShatterType from "@/components/ui/ShatterType";
+import { SignalNode } from "@/components/providers/SignalProvider";
 import styles from "./TechnicalSkillsSection.module.css";
 
 const pages = [
@@ -151,6 +152,7 @@ function TiltCard({ skill }: { skill: { name: string; icon: string } }) {
   return (
     <div className={`${styles.techCardWrapper} techCard`}>
       <motion.div
+        data-signal-cursor="Blueprint"
         className={styles.techCardInner}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -291,7 +293,14 @@ export default function TechnicalSkillsSection() {
         
         {/* Sticky Category Titles */}
         <div className={styles.categoryDisplay}>
-          <div className={`${styles.monoSmall} ${styles.categoryLabel}`}>SKILLS</div>
+          <div className={`${styles.monoSmall} ${styles.categoryLabel} inline-flex items-center gap-2`}>
+            <span>SKILLS</span>
+            <span
+              aria-hidden="true"
+              className="inline-block h-[2px] w-10 rounded-full bg-gradient-to-r from-red-500 via-blue-500 to-purple-600"
+            />
+            <SignalNode id="skills-grid" color="cyan" label="Blueprint Signal" />
+          </div>
           <div className={styles.categoryTitleWrapper}>
             {pages.map((page, idx) => (
               <div 

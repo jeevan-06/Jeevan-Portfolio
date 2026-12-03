@@ -9,6 +9,7 @@ import {
   type FerrisWheelItem,
 } from "@/components/ui/ferris-wheel-gallery";
 import ShatterType from "@/components/ui/ShatterType";
+import { SignalNode, useSignal } from "@/components/providers/SignalProvider";
 import styles from "./AchievementsSection.module.css";
 
 const ACHIEVEMENTS: FerrisWheelItem[] = [
@@ -58,9 +59,28 @@ const ACHIEVEMENTS: FerrisWheelItem[] = [
   },
 ];
 
+const SECRET_ACHIEVEMENT: FerrisWheelItem = {
+  id: "beyond-interface-07",
+  title: "Beyond the Interface (07)",
+  discipline: "Hidden Milestone",
+  year: "2026",
+  alt: "Secret seventh milestone unlocked on the achievement orbit",
+  src: "/images/hackathons/gemini-exe.jpg",
+  fit: "cover",
+  description:
+    "Secret 7th orbit position unlocked. Every visible milestone is backed by hundreds of unseen experiments, late-night debugging, and curiosity.",
+};
+
 export default function AchievementsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [hubClicks, setHubClicks] = useState(0);
+  const { discoverSignal } = useSignal();
+
+  const secretUnlocked = hubClicks >= 3;
+  const wheelItems = secretUnlocked
+    ? [...ACHIEVEMENTS, SECRET_ACHIEVEMENT]
+    : ACHIEVEMENTS;
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -92,15 +112,35 @@ export default function AchievementsSection() {
             <div className={styles.pillBadge}>
               <Trophy size={13} aria-hidden="true" />
               05 / RECOGNITIONS &amp; HONORS
+              <SignalNode id="wheel-orbit" color="emerald" label="Orbit Signal" className="ml-1" />
             </div>
             <ShatterType text="Achievement Wheel" as="h2" className={styles.heading} />
           </div>
-          <span className={styles.headerTag}>4 Milestones · Drag or Scroll</span>
+          <button
+            type="button"
+            onClick={() => {
+              const next = hubClicks + 1;
+              setHubClicks(next);
+              if (next === 3) {
+                discoverSignal("wheel-orbit");
+                setActiveIndex(ACHIEVEMENTS.length);
+              }
+            }}
+            data-signal-cursor="Orbit"
+            title={
+              secretUnlocked
+                ? "Secret 7th orbit unlocked!"
+                : "Drag, scroll, or tap 3x to unlock secret 7th orbit"
+            }
+            className={styles.headerTag}
+          >
+            {secretUnlocked ? "5 Milestones (07 Unlocked)" : "4 Milestones · Drag or Scroll"}
+          </button>
         </header>
 
-        <div className={styles.galleryWrap}>
+        <div className={styles.galleryWrap} data-signal-cursor="Orbit">
           <FerrisWheelGallery
-            items={ACHIEVEMENTS}
+            items={wheelItems}
             active={activeIndex}
             onActiveChange={setActiveIndex}
             autoplay={true}

@@ -9,6 +9,7 @@ import PictureRailGallery, {
   type PictureRailItem,
 } from "@/components/ui/picture-rail-gallery";
 import ShatterType from "@/components/ui/ShatterType";
+import { SignalNode } from "@/components/providers/SignalProvider";
 import { type CertificationItem } from "./CertificationCard";
 import CertificatePreviewModal from "./CertificatePreviewModal";
 import styles from "./CertificationsSection.module.css";
@@ -247,7 +248,10 @@ export default function CertificationsSection() {
     <section ref={sectionRef} id="certifications" className={styles.section}>
       <div className={styles.container}>
         <header className={styles.header}>
-          <span className={styles.eyebrow}>CERTIFICATIONS / VERIFIED LEARNING</span>
+          <span className={styles.eyebrow}>
+            CERTIFICATIONS / VERIFIED LEARNING
+            <SignalNode id="cert-hook" color="amber" label="Certificate Signal" className="ml-2" />
+          </span>
           <h2 ref={headingRef} className={styles.heading}>
             <ShatterType text="Knowledge Earned. Skills Verified." as="span" />
           </h2>
@@ -259,7 +263,10 @@ export default function CertificationsSection() {
         </header>
 
         {/* ── Certificates Only: PictureRailGallery ───────────────── */}
-        <div className="w-full rounded-2xl border border-slate-200/80 bg-[#f8fafc] shadow-sm overflow-hidden">
+        <div
+          data-signal-cursor="Lift"
+          className="w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-[#f8fafc] shadow-sm"
+        >
           <PictureRailGallery
             items={galleryItems}
             caption="Brush along the rail to light a certificate, slide it, or click to lift and see the back."

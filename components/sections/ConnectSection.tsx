@@ -344,7 +344,11 @@ export default function ConnectSection() {
               <h2 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-black sm:text-5xl">
                 <ShatterType text="Let's Connect." as="span" />
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+              <div
+                aria-hidden="true"
+                className="mx-auto mt-2.5 h-[2px] w-24 rounded-full bg-gradient-to-r from-red-500 via-blue-500 to-purple-600 lg:mx-0"
+              />
+              <p className="mt-3 text-sm leading-relaxed text-zinc-600">
                 Reach out for Full Stack SDE, Cybersecurity Engineering, or AI/ML collaborations.
               </p>
             </div>

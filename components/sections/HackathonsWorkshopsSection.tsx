@@ -18,6 +18,7 @@ import CircularCarousel, {
   type CircularCarouselItem,
 } from "@/components/ui/CircularCarousel";
 import ShatterType from "@/components/ui/ShatterType";
+import { SignalNode } from "@/components/providers/SignalProvider";
 import styles from "./HackathonsWorkshopsSection.module.css";
 
 type LogoType =
@@ -562,6 +563,7 @@ export default function HackathonsWorkshopsSection() {
               <span className={styles.eyebrowLight}>
                 <BookOpen size={14} aria-hidden="true" />
                 07 / WORKSHOPS · LABS &amp; MASTERMINDS
+                <SignalNode id="workshop-stamp" color="rose" label="Workshop Signal" className="ml-1" />
               </span>
               <h2 className={styles.heading}>
                 <ShatterType text="Hands-On Labs &" as="span" />{" "}
@@ -580,7 +582,7 @@ export default function HackathonsWorkshopsSection() {
             </div>
           </header>
 
-          <div className={styles.workshopSplit} data-lab-spread="true">
+          <div className={styles.workshopSplit} data-lab-spread="true" data-signal-cursor="Album">
             {/* Left Rail: 4 Interactive Workshop Selectors */}
             <div className={styles.workshopRail} role="tablist" aria-label="Workshops">
               {WORKSHOP_PASSES.map((pass, idx) => {

@@ -7,6 +7,7 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import { sceneScrub } from "@/lib/scene";
 import { getLenis } from "@/lib/lenis";
 import ShatterType from "@/components/ui/ShatterType";
+import { SignalNode } from "@/components/providers/SignalProvider";
 import styles from "./WorkSection.module.css";
 
 interface ProjectItem {
@@ -205,6 +206,7 @@ export default function WorkSection() {
           <div className={styles.eyebrow}>
             <span className={styles.eyebrowDot} />
             02 / SELECTED WORK
+            <SignalNode id="work-lens" color="blue" label="Project Signal" className="ml-1" />
           </div>
           <ShatterType text="Featured Projects" as="h2" className={styles.sectionHeading} />
         </div>
@@ -221,6 +223,7 @@ export default function WorkSection() {
               className={styles.progressFill}
               style={{
                 width: `${Math.max(12, Math.round(progress * 100))}%`,
+                background: "linear-gradient(90deg, #ef4444, #3b82f6, #9333ea)",
               }}
             />
           </div>
@@ -235,6 +238,7 @@ export default function WorkSection() {
             return (
               <article
                 key={project.number}
+                data-signal-cursor="Inspect"
                 className={`${styles.card} ${isActive ? styles.cardActive : ""}`}
               >
                 <div className={styles.visualWrap}>
