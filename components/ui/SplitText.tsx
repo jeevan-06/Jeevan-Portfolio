@@ -1,5 +1,3 @@
-import { ReactNode } from "react";
-
 interface SplitTextProps {
   text: string;
   className?: string;

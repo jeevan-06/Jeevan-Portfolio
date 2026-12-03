@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
 interface BlurTextProps {

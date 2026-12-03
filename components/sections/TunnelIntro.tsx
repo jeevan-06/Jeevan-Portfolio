@@ -50,7 +50,6 @@ const IMAGES = [
 ];
 
 /* ---------- journey design ---------- */
-const JOURNEY_VIEWPORTS = 5.5; /* pinned scroll length */
 const STAGES = 6; /* progress rail: 01 … 06 */
 const TRAVEL_UNITS = 1050; /* total tunnel travel across the journey */
 const TRAVEL_CURVE = 1.35; /* ease-in: the journey accelerates toward its climax */

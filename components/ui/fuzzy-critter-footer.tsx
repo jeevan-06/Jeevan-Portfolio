@@ -944,7 +944,14 @@ export default function FuzzyCritterFooter({
               <ul className="fcf-list">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <a className="fcf-link" href={l.href}>{l.label}</a>
+                    <a
+                      className="fcf-link"
+                      href={l.href}
+                      target={l.href.startsWith("http") ? "_blank" : undefined}
+                      rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    >
+                      {l.label}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -957,7 +964,15 @@ export default function FuzzyCritterFooter({
         <span>{copyright}</span>
         <span className="fcf-legal">
           {legal.map((l) => (
-            <a key={l.label} className="fcf-link" href={l.href}>{l.label}</a>
+            <a
+              key={l.label}
+              className="fcf-link"
+              href={l.href}
+              target={l.href.startsWith("http") ? "_blank" : undefined}
+              rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
+            >
+              {l.label}
+            </a>
           ))}
           {dropLabel ? (
             <button type="button" className="fcf-again" onClick={() => dropRef.current()}>{dropLabel}</button>

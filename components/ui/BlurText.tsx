@@ -1,5 +1,3 @@
-import { ReactNode } from "react";
-
 interface BlurTextProps {
   text: string;
   className?: string;
