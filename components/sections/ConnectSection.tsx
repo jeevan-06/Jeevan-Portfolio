@@ -171,6 +171,24 @@ export default function ConnectSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (sending) return;
+
+    const trimmedName = name.trim();
+    const trimmedEmail = senderEmail.trim();
+    const trimmedMessage = message.trim();
+
+    if (trimmedName.length < 2) {
+      setSendError("Please enter your name (at least 2 characters).");
+      return;
+    }
+    if (!trimmedEmail) {
+      setSendError("Please enter your email address.");
+      return;
+    }
+    if (trimmedMessage.length < 5) {
+      setSendError("Please enter a short message (at least 5 characters).");
+      return;
+    }
+
     setSending(true);
     setSubmitted(false);
     setSendError(null);
@@ -187,12 +205,12 @@ export default function ConnectSection() {
         },
         body: JSON.stringify({
           access_key: "c7227e6a-06f0-4b22-b9fb-b738be029acd",
-          subject: `[Portfolio · ${selectedPresetLabel}] New message from ${name.trim()}`,
+          subject: `[Portfolio · ${selectedPresetLabel}] New message from ${trimmedName}`,
           from_name: "Jeevan Portfolio",
-          name: name.trim(),
-          email: senderEmail.trim(),
-          replyto: senderEmail.trim(),
-          message: `Category: ${selectedPresetLabel}\n\n${message.trim()}`,
+          name: trimmedName,
+          email: trimmedEmail,
+          replyto: trimmedEmail,
+          message: `Category: ${selectedPresetLabel}\n\n${trimmedMessage}`,
         }),
       });
 
@@ -207,6 +225,7 @@ export default function ConnectSection() {
         setSubmitted(true);
         setName("");
         setSenderEmail("");
+        setActivePreset("sde");
         setMessage(INQUIRY_PRESETS[0].template);
       }
     } catch {
