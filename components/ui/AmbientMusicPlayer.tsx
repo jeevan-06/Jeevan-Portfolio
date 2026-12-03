@@ -10,7 +10,10 @@ export default function AmbientMusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRafRef = useRef<number>(0);
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.sessionStorage.getItem("jeevan_music_muted") === "1";
+  });
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -67,6 +70,9 @@ export default function AmbientMusicPlayer() {
     const audio = audioRef.current;
     const nextMuted = !muted;
     setMuted(nextMuted);
+    if (typeof window !== "undefined") {
+      window.sessionStorage.setItem("jeevan_music_muted", nextMuted ? "1" : "0");
+    }
     if (audio) {
       audio.muted = nextMuted;
     }
