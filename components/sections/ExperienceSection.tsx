@@ -167,7 +167,7 @@ export default function ExperienceSection() {
   const active = EXPERIENCES[activeIndex];
 
   return (
-    <section className={styles.viewport} id="experience" ref={rootEl}>
+    <section className={styles.viewport} ref={rootEl}>
       <div className={styles.container}>
         {/* ── Left Column: Heading, Active Details & Quick Pills ── */}
         <div className={styles.leftColumn}>

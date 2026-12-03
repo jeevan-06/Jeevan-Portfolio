@@ -922,21 +922,25 @@ const CircularCarousel = ({
           className="circular-carousel__frame"
           style={{ height: axis === 'x' ? size : cardH, borderRadius: frameRadius }}
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="circular-carousel__photo"
             src={item.src}
             alt=""
             draggable={false}
+            loading="lazy"
             decoding="async"
             style={photoStyle}
           />
           {gone && (
+            /* eslint-disable-next-line @next/next/no-img-element */
             <img
               key={`leaving-${leaving.id}`}
               className="circular-carousel__photo circular-carousel__photo--leaving"
               src={gone.src}
               alt=""
               draggable={false}
+              loading="lazy"
               decoding="async"
               style={{ ...photoStyle, animationDelay: `${Math.round(leaving.delays[index])}ms` }}
             />

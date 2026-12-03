@@ -56,11 +56,14 @@ function Photo({ item, thumbnail = false }: { item: FerrisWheelItem; thumbnail?:
     <>
       {pending && <span aria-hidden="true" data-photo-skeleton className="absolute inset-0 bg-muted motion-safe:animate-pulse" />}
       {failed !== item.src && (
+        /* eslint-disable-next-line @next/next/no-img-element */
         <img
           ref={image}
           src={item.src}
           alt={thumbnail ? "" : item.alt}
           draggable={false}
+          loading="lazy"
+          decoding="async"
           onLoad={() => setShown(item.src)}
           onError={() => setFailed(item.src)}
           data-photo-state={pending ? "loading" : "ready"}

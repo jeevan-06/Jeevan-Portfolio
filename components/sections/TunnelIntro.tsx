@@ -476,7 +476,7 @@ export default function TunnelIntro({ text = "JEEVAN" }: { text?: string }) {
   }, [text]);
 
   return (
-    <section className={styles.intro} id="intro" ref={rootRef}>
+    <section className={styles.intro} ref={rootRef}>
       <div className={styles.frame} ref={frameRef}>
         {webglOk ? (
           <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />

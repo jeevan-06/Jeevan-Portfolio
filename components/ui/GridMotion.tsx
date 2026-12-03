@@ -88,7 +88,8 @@ const EMPTY: TileData = { kind: 'empty' };
 
 const Tile = ({ tile }: { tile: TileData }) => (
   <div className="grid-motion__tile">
-    {tile.kind === 'image' && <img src={tile.src} alt={tile.alt} draggable={false} decoding="async" />}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    {tile.kind === 'image' && <img src={tile.src} alt={tile.alt} draggable={false} loading="lazy" decoding="async" />}
     {tile.kind === 'text' && <span className="grid-motion__text">{tile.text}</span>}
     {tile.kind === 'node' && tile.node}
   </div>

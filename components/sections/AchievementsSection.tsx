@@ -85,7 +85,7 @@ export default function AchievementsSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="achievements" className={styles.section}>
+    <section ref={sectionRef} className={styles.section}>
       <div className={styles.inner}>
         <header className={styles.header}>
           <div className={styles.titleStack}>

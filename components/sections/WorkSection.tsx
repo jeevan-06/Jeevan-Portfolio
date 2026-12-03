@@ -198,7 +198,7 @@ export default function WorkSection() {
   }, []);
 
   return (
-    <section className={styles.wrap} id="work" ref={rootEl}>
+    <section className={styles.wrap} ref={rootEl}>
       {/* ── Top Header Bar ────────────────────────────────────── */}
       <div className={styles.topBar}>
         <div>

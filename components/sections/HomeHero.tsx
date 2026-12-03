@@ -234,7 +234,7 @@ export default function HomeHero() {
   }, []);
 
   return (
-    <section className={styles.wrap} ref={rootRef} id="home">
+    <section className={styles.wrap} ref={rootRef}>
       
       {/* Custom Cursor */}
       <div 
@@ -410,11 +410,14 @@ export default function HomeHero() {
             onMouseEnter={handleImageEnter}
             onMouseLeave={handleImageLeave}
           >
-            <img 
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               ref={imageRef}
-              src={IMAGE_SRC} 
-              alt="Jeevan Kumar" 
-              className={styles.image} 
+              src={IMAGE_SRC}
+              alt="Jeevan Kumar"
+              fetchPriority="high"
+              decoding="async"
+              className={styles.image}
               style={{ willChange: "transform, filter" }}
             />
           </div>

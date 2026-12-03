@@ -161,7 +161,14 @@ function TiltCard({ skill }: { skill: { name: string; icon: string } }) {
         }}
       >
         <div className={styles.techCardContent}>
-          <img src={skill.icon} alt={skill.name} className={styles.techIcon} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={skill.icon}
+            alt={skill.name}
+            loading="lazy"
+            decoding="async"
+            className={styles.techIcon}
+          />
           <div className={styles.techName}>{skill.name}</div>
         </div>
       </motion.div>
@@ -279,7 +286,7 @@ export default function TechnicalSkillsSection() {
   }, []);
 
   return (
-    <section className={styles.viewport} ref={sectionRef} id="skills">
+    <section className={styles.viewport} ref={sectionRef}>
       <div className={styles.pinContainer}>
         
         {/* Sticky Category Titles */}
