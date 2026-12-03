@@ -1,149 +1,137 @@
 <div align="center">
 
-![Portfolio Banner](https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop)
+# Jeevan Kumar M — Portfolio
 
-# 🚀 **JEEVAN** | Creative Developer Portfolio
+**Full Stack Developer · Cybersecurity Engineering · AI & Interactive Web Systems**
 
-**A modern, interactive portfolio built with cutting-edge web technologies, 3D WebGL, and buttery-smooth animations.**
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js&logoColor=white)](#-tech-stack)
+[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](#-tech-stack)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](#-tech-stack)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)](#-tech-stack)
+[![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?style=for-the-badge&logo=three.js&logoColor=white)](#-tech-stack)
+[![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](#-tech-stack)
+[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](#-deployment)
 
-<br />
-
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js&logoColor=white)](#-tech-stack)
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](#-tech-stack)
-[![Three.js](https://img.shields.io/badge/Three.js-3D-black?style=for-the-badge&logo=three.js&logoColor=white)](#-tech-stack)
-[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](#-tech-stack)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](#-tech-stack)
-[![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](#-tech-stack)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)](#-tech-stack)
-[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](#-tech-stack)
+[LinkedIn](https://www.linkedin.com/in/jeevankumar04/) · [GitHub](https://github.com/jeevan-06) · [Credly](https://www.credly.com/users/jeevankumar-m.5fbe9e1b) · [Email](mailto:jeevankumarm06@gmail.com)
 
 </div>
 
-<br />
+---
 
-## 🌟 Overview
+## Overview
 
-Welcome to the source code of my personal portfolio! This project represents a culmination of modern web design, performance optimization, and interactive storytelling. Rather than a standard scrolling website, this portfolio is built to be a deeply immersive, single-page cinematic experience where scenes dynamically unfold as you scroll.
-
-The primary goal is to showcase my skills as a creative frontend developer by using cutting-edge tools to create fluid, hardware-accelerated animations and interactive 3D environments that run smoothly across all devices.
+A modern, interactive developer portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Three.js**, **GSAP**, and **Tailwind CSS v4**. Designed as a sequence of editorial, scroll-driven scenes paired with tactile, physics-based UI components — from a 3D hackathon cylinder and swinging picture-rail certificate wall to an interactive Three.js critter footer and direct email delivery.
 
 ---
 
-## ✨ Outstanding Features & Interactions
+## Key Sections & Interactive Features
 
-This portfolio doesn't just look good; it feels alive. Here are some of the standout interactive components that make up the experience:
-
-- 🧊 **3D Interactive Lanyard & Badge:** Built using `@react-three/fiber` and `@react-three/rapier` for rigid-body physics, rendering a realistic, interactive 3D ID badge that reacts to your mouse movements.
-- 🌊 **Gooey SVG Navigation:** A fluid, liquid-like navigation menu powered by custom SVG filters (`feColorMatrix`, `feGaussianBlur`) offering a highly tactile user experience.
-- 💨 **Cinematic Scroll Animations:** Leveraging **GSAP (GreenSock Animation Platform)** and **ScrollTrigger** to pin sections, scrub timelines, and create a narrative flow. Scroll-jacking is avoided; instead, we scrub animations based on native scroll position.
-- ✨ **Dynamic Text Effects:** Including `BlurText` and `StarBorder` components that elevate typography into interactive art pieces.
-- 🪶 **Silky Smooth Scrolling:** Integrated with **Lenis** to hijack the native scroll and provide a buttery-smooth `requestAnimationFrame` loop.
-- 📱 **Fully Responsive Design:** Meticulously tailored using **Tailwind CSS** to look stunning on massive 4K monitors down to the smallest mobile screens.
-- 🛡️ **Type-Safe Data Architecture:** Strictly typed with **TypeScript**, ensuring that all portfolio content is validated before rendering, preventing runtime errors.
+- **01 · Tunnel Intro & Hero (`TunnelIntro`, `HomeHero`)** — Sticky scroll-scrubbed entrance transitioning into an editorial developer hero.
+- **02 · Projects (`WorkSection`)** — Curated builds including **ForensIQ**, **PhishGuard**, **Airshare AI**, **Queue Cure**, **Link Roaster**, and **Vibe Coding**.
+- **03 · Experience (`ExperienceSection`)** — Full-stack and security engineering internships across **Webstack**, **GameTech**, **IndiWebPros**, and **Zintora**.
+- **04 · Technical Skills (`TechnicalSkillsSection`)** — Interactive stack breakdown spanning Full-Stack Web, Cybersecurity, Cloud, and AI/ML.
+- **05 · Achievement Wheel (`AchievementsSection`)** — Physics-driven `FerrisWheelGallery` highlighting **Top Performer (IndiWebPros)**, **Campus Mantri (GeeksforGeeks)**, **Google Cloud Arcade Facilitator**, and **Smart India Hackathon 2025**.
+- **06 · Certifications Wall (`CertificationsSection`)** — Interactive `PictureRailGallery` with brass rail lighting, pendulum swing physics, 3D lift-and-flip credential inspection, and a live Credly & security badge marquee.
+- **07 · Hackathons & Workshops (`HackathonsWorkshopsSection`)** — 3D `CircularCarousel` cylinder showcase for 6 hackathon sprints paired with an interactive workshop deck (**K7 Security**, **Kurukshetra**, **Outskill**, **SRMIST**).
+- **08 · Contact (`ConnectSection`)** — Split-panel dark/light showcase with live Chennai IST clock, animated `FocusCorners` project preview, inquiry presets, and direct Gmail delivery powered by **Web3Forms**.
+- **09 · Interactive Footer (`PortfolioFooter`)** — Three.js physics-driven `FuzzyCritterFooter` with draggable/throwable critters, curving wordmark, and linked ecosystem badges (**GitHub**, **Gemini**, **GeeksforGeeks**, **IBM**, **Amazon**, **Microsoft**).
+- **Typography & Motion** — Glass-shard `ShatterType` interactive headings, GSAP `ScrollTrigger` scene scrubbing, and `Lenis` smooth scrolling with `prefers-reduced-motion` support.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## Tech Stack
 
-This project is built using modern web development standards, prioritizing performance and fluid animations.
-
-| Concern | Technology Choice | Description |
+| Layer | Technology | Role |
 | :--- | :--- | :--- |
-| ⚛️ **Framework** | **Next.js (App Router)** | Powers the React application, server-side rendering, and routing. |
-| 🛡️ **Language** | **TypeScript** | Ensures type safety across all components and content files, significantly reducing bugs. |
-| 🎨 **Styling** | **Tailwind CSS** | Utility-first styling alongside scoped CSS modules for rapid UI development. |
-| 🎬 **Animation Engine**| **GSAP + Framer Motion** | GSAP handles complex scroll timelines; Framer Motion handles fluid micro-interactions. |
-| 📜 **Scrolling Mechanism**| **Lenis** | Provides a single `requestAnimationFrame` loop for silky smooth scrolling. |
-| 🧊 **3D Rendering** | **Three.js + R3F + Rapier**| Drives interactive 3D elements, custom GLSL shaders, and WebGL physics inside React components. |
-| 🚀 **Deployment** | **Vercel** | Optimized for Vercel's Edge network, delivering sub-second load times globally. |
+| **Framework** | Next.js 16 (App Router, Turbopack) | SSR, routing, metadata, and `/api/contact` |
+| **UI & Language** | React 19 + TypeScript | Component architecture and strict type safety |
+| **Styling** | Tailwind CSS v4 + CSS Modules | Utility styling, scoped themes, and responsive layout |
+| **3D & Physics** | Three.js | Interactive fuzzy critter stage and 3D transforms |
+| **Motion** | GSAP + Framer Motion + Lenis | ScrollTrigger scene scrubbing, micro-interactions, smooth scroll |
+| **Icons** | Lucide React | Crisp UI iconography |
+| **Email Delivery** | Web3Forms / Resend | Direct portfolio-to-Gmail message delivery |
 
 ---
 
-## 📂 Project Structure & Anatomy
-
-To keep the codebase maintainable and scalable, the project follows a strict directory structure:
+## Project Structure
 
 ```text
-├── app/                  # Next.js App Router: layout, globals.css, and main pages
-├── components/           
-│   ├── ui/               # Reusable, highly interactive UI elements (GooeyNav, StarBorder, etc.)
-│   ├── sections/         # Large page sections (HomeHero, Experience, TechnicalSkills)
-│   ├── layout/           # Structural components (Navbar, Footer, LanguageToggle)
-│   └── reactbits/        # Specialized interactive components (Lanyard 3D component)
-├── lib/                  # Utilities: GSAP/Lenis setup, fetchers, and helper functions
-├── hooks/                # Custom React hooks (e.g., useWindowSize, usePrefersReducedMotion)
-├── styles/               # Global CSS variable definitions and theme configurations
-├── types/                # Global TypeScript definitions and interfaces
-└── public/               # Static assets like images, fonts, and 3D models (.glb, .gltf)
+├── app/
+│   ├── api/contact/route.ts      # Server route for contact form delivery (Web3Forms / Resend)
+│   ├── globals.css               # Tailwind v4 theme tokens & @layer base resets
+│   ├── layout.tsx                # Fonts, SEO metadata, Open Graph & Person JSON-LD
+│   └── page.tsx                  # Stacked sticky Scenes & normal-flow portfolio sections
+├── components/
+│   ├── layout/                   # Scene wrapper, SmoothScroll (Lenis)
+│   ├── sections/                 # HomeHero, Work, Experience, Skills, Achievements,
+│   │                             # Certifications, HackathonsWorkshops, Connect, PortfolioFooter
+│   └── ui/                       # ShatterType, CircularCarousel, PictureRailGallery,
+│                                 # FerrisWheelGallery, FuzzyCritterFooter, AuthSectionTwo
+├── lib/                          # Site constants (PERSON, SITE_URL), GSAP, i18n, utils
+└── public/images/                # Project, experience, achievement, certification & workshop assets
 ```
 
 ---
 
-## 🎨 Design Philosophy & Core Principles
-
-My development approach for this project revolves around four key pillars:
-
-1. **Accessibility First (a11y):** Every motion path checks `prefers-reduced-motion` and falls back to static readable content. Semantic HTML and ARIA labels are implemented.
-2. **Performance Optimized:** Only hardware-accelerated CSS properties (`transform` and `opacity`) are animated. WebGL canvases are heavily optimized.
-3. **Typography Matters:** Carefully selected fonts and scalable fluid typography (`clamp()`) to ensure maximum readability and hierarchy across all screen sizes.
-4. **Content is King:** Animations exist to highlight the work, never to distract from it. The UI fades into the background, letting the projects take center stage.
-
----
-
-## ⚡ Getting Started (Local Development)
-
-To run this project on your local machine, follow these steps:
+## Getting Started
 
 ### Prerequisites
-- Node.js 18.17 or later (v20+ recommended).
-- npm, yarn, pnpm, or bun.
-- Git.
 
-### Installation
+- **Node.js** 18.17+ (v20+ recommended)
+- **npm** (or pnpm / yarn)
+
+### Local Setup
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/jeevan-06/Jeevan-Portfolio.git
-
-# 2. Navigate to the project directory
 cd Jeevan-Portfolio
 
-# 3. Install dependencies
+# 2. Install dependencies
 npm install
 
-# 4. Start the development server
-npm run dev     
+# 3. Configure environment variables (optional for local contact API testing)
+cp .env.example .env.local
+
+# 4. Run the development server
+npm run dev
 ```
 
-Once the server is running, open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
+
+### Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start Next.js development server |
+| `npm run build` | Build production bundle |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint across the codebase |
+| `npx tsc --noEmit` | Run TypeScript type checking |
 
 ---
 
-## 🗺️ Roadmap & Upcoming Features
+## Deployment
 
-- [ ] Implement a fully functional custom 3D WebGL preloader.
-- [ ] Add a dark/light mode toggle with smooth color interpolations.
-- [ ] Add post-processing effects (bloom, chromatic aberration) to the Three.js scenes.
-- [ ] Expand the 'Experience' section with an interactive timeline.
+Recommended hosting on **Vercel**:
 
----
-
-## 📬 Contact & Socials
-
-I am always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out or explore my other work!
-
-- **GitHub:** [@jeevan-06](https://github.com/jeevan-06)
-- **LinkedIn:** [Coming Soon](#)
-- **Twitter / X:** [Coming Soon](#)
+1. Import `jeevan-06/Jeevan-Portfolio` in Vercel.
+2. Add environment variables in **Project Settings → Environment Variables**:
+   - `NEXT_PUBLIC_SITE_URL` — Your live portfolio URL (e.g. `https://jeevan-portfolio.vercel.app`)
+   - `WEB3FORMS_ACCESS_KEY` — Your Web3Forms access key (see `.env.example`)
+3. Deploy — `next build` automatically optimizes fonts, assets, and routes.
 
 ---
 
-## 📝 License
+## Contact
 
-This project is open-source and available under the MIT License. You are free to use this architecture as a learning resource or inspiration for your own portfolio. However, please **do not** directly clone the repository and pass off my design, personal content, or projects as your own. 
+- **Email:** [jeevankumarm06@gmail.com](mailto:jeevankumarm06@gmail.com)
+- **LinkedIn:** [linkedin.com/in/jeevankumar04](https://www.linkedin.com/in/jeevankumar04/)
+- **GitHub:** [github.com/jeevan-06](https://github.com/jeevan-06)
+- **Credly:** [credly.com/users/jeevankumar-m.5fbe9e1b](https://www.credly.com/users/jeevankumar-m.5fbe9e1b)
 
-<br />
+---
 
 <div align="center">
-  <b>Designed & Built with ❤️ by Jeevan</b>
+  Built with Next.js, Three.js, GSAP &amp; TypeScript by <strong>Jeevan Kumar M</strong>
 </div>
