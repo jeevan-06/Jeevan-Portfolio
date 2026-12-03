@@ -75,7 +75,7 @@ const HACKATHON_STORIES: HackathonStory[] = [
     org: "MoE & AICTE",
     accent: "#f97316",
     logo: "sih",
-    image: "/images/achievements/sih-2025.jpg",
+    image: "/images/hackathons/sih-2025.jpg",
     tag: "National Challenge",
     spark:
       "Public-sector workflows often suffer from fragmented reporting and slow citizen-to-authority coordination.",
@@ -92,7 +92,7 @@ const HACKATHON_STORIES: HackathonStory[] = [
     org: "VIT-AP",
     accent: "#a855f7",
     logo: "simverse",
-    image: "/images/hackathons/simverse-2025.jpg",
+    image: "/images/hackathons/simverse-2025.png",
     tag: "3D Simulation",
     spark:
       "Static 2D dashboards struggle to communicate spatial and real-time interactive simulation states.",
