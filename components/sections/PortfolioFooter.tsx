@@ -1,7 +1,10 @@
 "use client";
 
-import React from "react";
-import FuzzyCritterFooter, { type FooterColumn } from "@/components/ui/fuzzy-critter-footer";
+import React, { useRef, useState } from "react";
+import FuzzyCritterFooter, {
+  type CritterShape,
+  type FooterColumn,
+} from "@/components/ui/fuzzy-critter-footer";
 import { PERSON } from "@/lib/site";
 
 const FOOTER_COLUMNS: FooterColumn[] = [
@@ -127,6 +130,24 @@ const PARTNER_LOGOS = [
 ];
 
 export default function PortfolioFooter() {
+  const [zeroGravity, setZeroGravity] = useState(false);
+  const clickedCritters = useRef(new Set<CritterShape>());
+
+  const triggerZeroGravity = () => {
+    setZeroGravity(true);
+    window.setTimeout(() => {
+      setZeroGravity(false);
+      clickedCritters.current.clear();
+    }, 2200);
+  };
+
+  const handleCritterClick = (shape: CritterShape) => {
+    clickedCritters.current.add(shape);
+    if (clickedCritters.current.size >= 3 && !zeroGravity) {
+      triggerZeroGravity();
+    }
+  };
+
   return (
     <div
       style={
@@ -158,7 +179,9 @@ export default function PortfolioFooter() {
           { label: "Contact", href: "#contact" },
         ]}
         copyright={`© 2026 ${PERSON.name}`}
-        dropLabel="Drop them again"
+        dropLabel={zeroGravity ? "Zero-G Active!" : "Drop them again"}
+        gravity={zeroGravity ? -240 : 1900}
+        onCritterClick={handleCritterClick}
         extraContent={
           <div className="flex flex-col gap-3">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">

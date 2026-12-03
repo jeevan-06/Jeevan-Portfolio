@@ -7,7 +7,15 @@ import { sceneScrub } from "@/lib/scene";
 import { getLenis } from "@/lib/lenis";
 import { WarpCarousel, type WarpCard } from "@/components/ui/warp-carousel";
 import ShatterType from "@/components/ui/ShatterType";
+import ClassifiedNote from "@/components/ui/ClassifiedNote";
 import { SignalNode } from "@/components/providers/SignalProvider";
+
+const EXPERIENCE_SECRETS: Record<string, string> = {
+  indiwebpros: "Named Top Performer across the full-stack cohort for shipping early.",
+  webstack: "Designed clean Express + MongoDB schemas with zero N+1 query bottlenecks.",
+  gametech: "Optimized asset pipelines and responsive layouts for cross-device play.",
+  zintora: "Delivered production UI components under tight startup iteration cycles.",
+};
 import styles from "./ExperienceSection.module.css";
 
 interface ExperienceEntry {
@@ -222,6 +230,14 @@ export default function ExperienceSection() {
                     </li>
                   ))}
                 </ul>
+
+                <ClassifiedNote
+                  secret={
+                    EXPERIENCE_SECRETS[active.id] ??
+                    "Shipped production code with clean architecture & team reviews."
+                  }
+                  label="INTERNSHIP LOG"
+                />
               </motion.div>
             </AnimatePresence>
           </div>

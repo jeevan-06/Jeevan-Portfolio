@@ -124,6 +124,7 @@ export default function ShatterType({
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [assembled, setAssembled] = useState(false);
   const [shattered, setShattered] = useState(false);
+  const [resonated, setResonated] = useState(false);
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
   const [reduced, setReduced] = useState(false);
 
@@ -178,6 +179,8 @@ export default function ShatterType({
     if (reduced) return;
     if (timerRef.current) clearTimeout(timerRef.current);
     setShattered(true);
+    setResonated(true);
+    window.dispatchEvent(new CustomEvent("jeevan:shatter", { detail: { text } }));
     timerRef.current = setTimeout(() => {
       setShattered(false);
     }, 620);
@@ -249,7 +252,12 @@ export default function ShatterType({
               WebkitClipPath: shard.clip,
               transform: `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`,
               opacity,
-              filter: brightness !== 1 ? `brightness(${brightness.toFixed(2)})` : undefined,
+              filter:
+                brightness !== 1
+                  ? `brightness(${brightness.toFixed(2)})`
+                  : resonated
+                    ? "drop-shadow(0.8px 0 0 rgba(239,68,68,0.38)) drop-shadow(-0.8px 0 0 rgba(59,130,246,0.38))"
+                    : undefined,
             }}
           >
             {text}

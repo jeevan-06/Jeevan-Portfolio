@@ -7,7 +7,17 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import { sceneScrub } from "@/lib/scene";
 import { getLenis } from "@/lib/lenis";
 import ShatterType from "@/components/ui/ShatterType";
+import ClassifiedNote from "@/components/ui/ClassifiedNote";
 import { SignalNode } from "@/components/providers/SignalProvider";
+
+const PROJECT_SECRETS: Record<string, string> = {
+  "01": "98% enhancement quality score · 95.8% 3D face reconstruction confidence.",
+  "02": "8 req/min IP rate limiter · 6 typed error guards · split Vercel + Railway.",
+  "03": "MediaPipe 21-point hand landmarks over peer WebRTC data channels.",
+  "04": "Zero-touch digital token queue designed under strict 24h sprint clock.",
+  "05": "Sub-50ms lexical URL + SSL chain scoring before page render.",
+  "06": "Built to turn natural-language intent into live multi-file scaffolds.",
+};
 import styles from "./WorkSection.module.css";
 
 interface ProjectItem {
@@ -280,6 +290,13 @@ export default function WorkSection() {
                       </span>
                     ))}
                   </div>
+
+                  {PROJECT_SECRETS[project.number] && (
+                    <ClassifiedNote
+                      secret={PROJECT_SECRETS[project.number]}
+                      label="FIELD TELEMETRY"
+                    />
+                  )}
 
                   <div className={styles.cardActionsRow}>
                     <button

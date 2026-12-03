@@ -160,6 +160,23 @@ export function SignalProvider({ children }: { children: React.ReactNode }) {
     setInspectMode((prev) => !prev);
   }, []);
 
+  useEffect(() => {
+    const shatteredSet = new Set<string>();
+    const onShatter = (e: Event) => {
+      const detail = (e as CustomEvent<{ text?: string }>).detail;
+      const key = detail?.text?.trim();
+      if (!key || shatteredSet.has(key)) return;
+      shatteredSet.add(key);
+      if (shatteredSet.size === 5) {
+        setLastSignalNotice("Prism Resonance Unlocked · Director's Cut");
+        window.setTimeout(() => setLastSignalNotice(null), 3000);
+        setSecretOpen(true);
+      }
+    };
+    window.addEventListener("jeevan:shatter", onShatter);
+    return () => window.removeEventListener("jeevan:shatter", onShatter);
+  }, []);
+
   return (
     <SignalContext.Provider
       value={{

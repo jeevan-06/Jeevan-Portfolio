@@ -406,7 +406,7 @@ export default function HomeHero() {
         {/* RIGHT COLUMN */}
         <div className={styles.rightCol}>
           <div
-            className={styles.imageWrap}
+            className={`${styles.imageWrap} group`}
             ref={imageWrapRef}
             data-signal-cursor="Focus"
             onMouseEnter={handleImageEnter}
@@ -437,6 +437,17 @@ export default function HomeHero() {
               label="Portrait Focus Signal"
               className="absolute right-3 top-3 z-20"
             />
+            {/* Forensic Portrait Lens Telemetry (reveals on hover) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex translate-y-2 items-center justify-between rounded-md border border-white/20 bg-black/75 px-3 py-1.5 font-mono text-[10px] tracking-wider text-white opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-emerald-400" />
+                SHA-256 VERIFIED
+              </span>
+              <span className="text-white/70">13.08°N · BUILDER</span>
+            </div>
           </div>
           <div className={styles.verticalText}>
             TURNING IDEAS INTO <span className={styles.accent}>IMPACT.</span>

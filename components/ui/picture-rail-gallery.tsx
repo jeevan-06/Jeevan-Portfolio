@@ -25,6 +25,8 @@ export interface PictureRailItem {
   tag?: string;
   /** Lines printed on the gallery label on the back: edition, size, medium… */
   details?: string[];
+  /** Optional hidden note revealed when the visitor flips the frame to its back. */
+  secretNote?: string;
 }
 
 export interface PictureRailGalleryLabels {
@@ -1628,6 +1630,14 @@ function FrameBack({ item, shape, unit }: { item: PictureRailItem; shape: Shape;
                 <li key={line}>{line}</li>
               ))}
             </ul>
+          )}
+          {item.secretNote && (
+            <p
+              className="mt-[0.45em] rounded border border-purple-500/30 bg-purple-50 px-[0.55em] py-[0.35em] font-mono text-purple-900"
+              style={{ fontSize: "0.78em" }}
+            >
+              ★ {item.secretNote}
+            </p>
           )}
           <svg
             aria-hidden="true"

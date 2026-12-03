@@ -193,6 +193,10 @@ export default function CertificationsSection() {
           `Domain: ${cert.category}`,
           ...(cert.credentialId ? [`Credential ID: ${cert.credentialId}`] : []),
         ],
+        secretNote:
+          cert.id === "cert-03"
+            ? "Hidden Ink: Curiosity turns every framework into a creative tool."
+            : undefined,
       })),
     []
   );
