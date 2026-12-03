@@ -84,22 +84,36 @@ html {
   height: 0;
 }
 
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-ui), -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  /* `clip` rather than `hidden`: both block horizontal scroll, but `hidden`
-     makes body a scroll container and silently disables position:sticky
-     anywhere on the page. Keeping `clip` leaves that door open. */
-  overflow-x: clip;
-}
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui), -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    /* `clip` rather than `hidden`: both block horizontal scroll, but `hidden`
+       makes body a scroll container and silently disables position:sticky
+       anywhere on the page. Keeping `clip` leaves that door open. */
+    overflow-x: clip;
+  }
 
-img {
-  max-width: 100%;
-  display: block;
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
 }
 
 /* The closing frame: rises over the last sticky scene and covers it, then
@@ -109,18 +123,6 @@ img {
   position: relative;
   z-index: 20;
   background: var(--bg, #fff);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  border: none;
-  background: none;
-  cursor: pointer;
 }
 
 ::selection {
