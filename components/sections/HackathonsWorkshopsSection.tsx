@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -14,12 +14,22 @@ import {
   X,
 } from "lucide-react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
-import CircularCarousel, {
-  type CircularCarouselItem,
-} from "@/components/ui/CircularCarousel";
+import GlassCube, {
+  GLASS_CUBE_PALETTES,
+  type GlassCubePalette,
+} from "@/components/ui/glass-cube";
 import ShatterType from "@/components/ui/ShatterType";
 import { SignalNode } from "@/components/providers/SignalProvider";
 import styles from "./HackathonsWorkshopsSection.module.css";
+
+const SPRINT_PALETTES: GlassCubePalette[] = [
+  "fire",
+  "violet",
+  "blue",
+  "aurora",
+  "ocean",
+  "sunset",
+];
 
 type LogoType =
   | "wooble"
@@ -416,17 +426,7 @@ export default function HackathonsWorkshopsSection() {
 
   const activeStory = HACKATHON_STORIES[storyIdx] ?? HACKATHON_STORIES[0];
   const activeWorkshop = WORKSHOP_PASSES[activeWorkshopIdx];
-
-  const hackathonItems = useMemo<CircularCarouselItem[]>(
-    () =>
-      HACKATHON_STORIES.map((story) => ({
-        src: story.image,
-        alt: `${story.title} — ${story.org}`,
-        title: story.title,
-        subtitle: `${story.org} · ${story.date}`,
-      })),
-    []
-  );
+  const activePalette = SPRINT_PALETTES[storyIdx % SPRINT_PALETTES.length] ?? "fire";
 
   useEffect(() => {
     if (!rootRef.current || prefersReducedMotion()) return;
@@ -461,7 +461,7 @@ export default function HackathonsWorkshopsSection() {
             <div>
               <span className={styles.eyebrow}>
                 <Flame size={14} aria-hidden="true" />
-                06 / HACKATHONS · 3D CYLINDER SHOWCASE
+                06 / HACKATHONS · 3D GLASS CUBE SHOWCASE
               </span>
               <h2 className={styles.heading}>
                 <ShatterType text="Six Sprints." as="span" />{" "}
@@ -473,28 +473,74 @@ export default function HackathonsWorkshopsSection() {
 
             <div className={styles.passportBadge}>
               <Compass size={15} aria-hidden="true" />
-              <span>Drag, click, or hover the 3D cylinder · {HACKATHON_STORIES.length} Sprints</span>
+              <span>Drag the 3D Glass Cube · Switch sprints below · {HACKATHON_STORIES.length} Sprints</span>
             </div>
           </header>
 
-          {/* Side-by-Side: Left 3D CircularCarousel + Right Synced Details */}
+          {/* Side-by-Side: Left 3D GlassCube + Right Synced Sprint Details & Visual */}
           <div className={styles.hackathonSplit}>
-            <div className={styles.circularStage}>
-              <CircularCarousel
-                items={hackathonItems}
-                preset="cylinder"
-                intro="rise"
-                cardWidth={340}
-                aspectRatio={1.28}
-                gap={26}
-                perspective={2100}
-                speed={12}
-                autoplay="drift"
-                fadeColor="#ffffff"
-                cornerRadius={16}
-                captions
-                onChange={(idx) => setStoryIdx(idx)}
+            <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-zinc-200 bg-[#d8d8dc] lg:min-h-[540px]">
+              <GlassCube
+                palette={activePalette}
+                theme="light"
+                wheelZoom={false}
+                className="h-full min-h-[420px] lg:min-h-[540px]"
               />
+
+              <div
+                role="group"
+                aria-label="Select hackathon sprint"
+                className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/90 bg-white/90 px-2.5 py-1.5 text-black shadow-lg backdrop-blur-md"
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    setStoryIdx(
+                      (prev) => (prev - 1 + HACKATHON_STORIES.length) % HACKATHON_STORIES.length
+                    )
+                  }
+                  aria-label="Previous sprint"
+                  className="grid size-6 place-items-center rounded-full text-black/70 transition-colors hover:bg-black/10 hover:text-black"
+                >
+                  <ArrowLeft className="size-3.5" aria-hidden="true" />
+                </button>
+
+                {HACKATHON_STORIES.map((story, idx) => {
+                  const p = SPRINT_PALETTES[idx % SPRINT_PALETTES.length] ?? "fire";
+                  const isActive = idx === storyIdx;
+                  return (
+                    <button
+                      key={story.id}
+                      type="button"
+                      title={`${story.id} · ${story.title}`}
+                      aria-label={`Sprint ${story.id}: ${story.title}`}
+                      aria-pressed={isActive}
+                      onClick={() => setStoryIdx(idx)}
+                      className={`size-5 rounded-full transition-transform ${
+                        isActive
+                          ? "scale-110 ring-2 ring-black ring-offset-2 ring-offset-white"
+                          : "opacity-80 hover:scale-110 hover:opacity-100"
+                      }`}
+                      style={{
+                        background: `linear-gradient(0deg, ${GLASS_CUBE_PALETTES[p].light.join(", ")})`,
+                      }}
+                    />
+                  );
+                })}
+
+                <button
+                  type="button"
+                  onClick={() => setStoryIdx((prev) => (prev + 1) % HACKATHON_STORIES.length)}
+                  aria-label="Next sprint"
+                  className="grid size-6 place-items-center rounded-full text-black/70 transition-colors hover:bg-black/10 hover:text-black"
+                >
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </button>
+
+                <span className="pl-1 pr-1 font-mono text-[11px] font-semibold tabular-nums text-black/75">
+                  {activeStory.id} / 0{HACKATHON_STORIES.length}
+                </span>
+              </div>
             </div>
 
             <div
@@ -510,6 +556,16 @@ export default function HackathonsWorkshopsSection() {
                   transition={{ duration: 0.24, ease: "easeOut" }}
                   className={styles.storyStripInner}
                 >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
+                    <Image
+                      src={activeStory.image}
+                      alt={`${activeStory.title} — ${activeStory.org}`}
+                      fill
+                      sizes="(max-width: 900px) 92vw, 560px"
+                      className="object-cover"
+                    />
+                  </div>
+
                   <div className={styles.storyStripTop}>
                     <div className={styles.storyStripBrand}>
                       <div className={styles.passLogo}>
