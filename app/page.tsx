@@ -10,8 +10,6 @@ import HackathonsWorkshopsSection from "@/components/sections/HackathonsWorkshop
 import ConnectSection from "@/components/sections/ConnectSection";
 import PortfolioFooter from "@/components/sections/PortfolioFooter";
 import AmbientMusicPlayer from "@/components/ui/AmbientMusicPlayer";
-import StoryProgressRail from "@/components/ui/StoryProgressRail";
-import SecretTerminal from "@/components/ui/SecretTerminal";
 
 
 /*
@@ -72,8 +70,6 @@ export default function Home() {
         <PortfolioFooter />
       </main>
       <AmbientMusicPlayer />
-      <StoryProgressRail />
-      <SecretTerminal />
     </>
   );
 }
