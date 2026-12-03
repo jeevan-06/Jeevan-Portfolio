@@ -63,6 +63,7 @@ export default function TunnelIntro({ text = "JEEVAN" }: { text?: string }) {
   const rootRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const signalLineRef = useRef<HTMLDivElement>(null);
   const [webglOk, setWebglOk] = useState(true);
   const { t } = useLang();
 
@@ -442,6 +443,11 @@ export default function TunnelIntro({ text = "JEEVAN" }: { text?: string }) {
           stageEl.textContent = `0${stage}`;
         }
         if (fillEl) fillEl.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+        if (signalLineRef.current) {
+          const escapeP = Math.max(0, Math.min(1, (self.progress - 0.72) / 0.28));
+          signalLineRef.current.style.opacity = escapeP.toFixed(3);
+          signalLineRef.current.style.transform = `scaleX(${(0.15 + escapeP * 0.85).toFixed(4)})`;
+        }
       },
       onLeave: () => {
         document.body.classList.remove("intro-active");
@@ -494,6 +500,14 @@ export default function TunnelIntro({ text = "JEEVAN" }: { text?: string }) {
         <a href="#home" className={styles.skipBtn} aria-label="Skip intro to portfolio">
           Skip Intro →
         </a>
+
+        {/* Transition 01 Signal Focus Line: emerges as typography separates */}
+        <div
+          ref={signalLineRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-[12vw] top-1/2 z-20 h-px origin-center bg-gradient-to-r from-transparent via-red-500 to-purple-500 opacity-0"
+          style={{ transform: "scaleX(0.15)" }}
+        />
 
         {/* 01 ━━━━━━ 06 — you're entering the experience */}
         <div className={styles.progress} aria-hidden="true">

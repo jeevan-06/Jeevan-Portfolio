@@ -4,6 +4,7 @@ import { useRef, useEffect, useState } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { sceneScrub } from "@/lib/scene";
 import { PERSON } from "@/lib/site";
+import { SignalNode } from "@/components/providers/SignalProvider";
 import { Code2, GraduationCap, Lightbulb, Star, ArrowUpRight, Menu, X, Mail, ArrowDown, Download } from "lucide-react";
 import GooeyNav from "@/components/ui/GooeyNav";
 import SplitText from "@/components/ui/SplitText";
@@ -404,9 +405,10 @@ export default function HomeHero() {
 
         {/* RIGHT COLUMN */}
         <div className={styles.rightCol}>
-          <div 
-            className={styles.imageWrap} 
+          <div
+            className={styles.imageWrap}
             ref={imageWrapRef}
+            data-signal-cursor="Focus"
             onMouseEnter={handleImageEnter}
             onMouseLeave={handleImageLeave}
           >
@@ -419,6 +421,21 @@ export default function HomeHero() {
               decoding="async"
               className={styles.image}
               style={{ willChange: "transform, filter" }}
+            />
+            {/* Signal Portrait Focus Corner + Hidden Signal #1 */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-red-500/70"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-purple-500/70"
+            />
+            <SignalNode
+              id="hero-focus"
+              color="red"
+              label="Portrait Focus Signal"
+              className="absolute right-3 top-3 z-20"
             />
           </div>
           <div className={styles.verticalText}>

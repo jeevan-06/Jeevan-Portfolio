@@ -10,6 +10,9 @@ import HackathonsWorkshopsSection from "@/components/sections/HackathonsWorkshop
 import ConnectSection from "@/components/sections/ConnectSection";
 import PortfolioFooter from "@/components/sections/PortfolioFooter";
 import AmbientMusicPlayer from "@/components/ui/AmbientMusicPlayer";
+import { SignalProvider } from "@/components/providers/SignalProvider";
+import SignalCursor from "@/components/ui/SignalCursor";
+import SignalHUD from "@/components/ui/SignalHUD";
 
 
 /*
@@ -33,7 +36,7 @@ import AmbientMusicPlayer from "@/components/ui/AmbientMusicPlayer";
  */
 export default function Home() {
   return (
-    <>
+    <SignalProvider>
       <main>
         {/* keepOnMobile: these three fill one screen at any size, so they stay
             cinematic frames on phones too. The rest release into normal flow —
@@ -70,6 +73,8 @@ export default function Home() {
         <PortfolioFooter />
       </main>
       <AmbientMusicPlayer />
-    </>
+      <SignalHUD />
+      <SignalCursor />
+    </SignalProvider>
   );
 }
