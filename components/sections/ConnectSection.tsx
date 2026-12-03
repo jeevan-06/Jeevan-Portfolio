@@ -179,24 +179,30 @@ export default function ConnectSection() {
       INQUIRY_PRESETS.find((preset) => preset.id === activePreset)?.label ?? "Portfolio Inquiry";
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
+          access_key: "c7227e6a-06f0-4b22-b9fb-b738be029acd",
+          subject: `[Portfolio · ${selectedPresetLabel}] New message from ${name.trim()}`,
+          from_name: "Jeevan Portfolio",
           name: name.trim(),
           email: senderEmail.trim(),
-          message: message.trim(),
-          category: selectedPresetLabel,
+          replyto: senderEmail.trim(),
+          message: `Category: ${selectedPresetLabel}\n\n${message.trim()}`,
         }),
       });
 
       const data = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
+        success?: boolean;
+        message?: string;
       };
 
-      if (!response.ok || !data.ok) {
-        setSendError(data.error || "Could not send message directly right now.");
+      if (!response.ok || !data.success) {
+        setSendError(data.message || "Could not send message directly right now.");
       } else {
         setSubmitted(true);
         setName("");
