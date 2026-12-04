@@ -16,6 +16,7 @@ import FrostedFolderLookbook, {
   type FolderSheet,
 } from "@/components/ui/frosted-folder-lookbook";
 import { WarpGrid, type WarpItem } from "@/components/ui/warp-grid";
+import GuidelineFanPreloader from "@/components/ui/guideline-fan-preloader";
 import ShatterType from "@/components/ui/ShatterType";
 import { SignalNode } from "@/components/providers/SignalProvider";
 import styles from "./HackathonsWorkshopsSection.module.css";
@@ -426,6 +427,7 @@ export default function HackathonsWorkshopsSection() {
     }))
   );
   const workshopWarpItems: WarpItem[] = workshopGallery.map((entry) => entry.warpItem);
+  const workshopReelImages = workshopGallery.slice(0, 7).map((entry) => entry.photo.src);
 
   const folderSheets: FolderSheet[] = HACKATHON_STORIES.slice(0, 4).map((story) => ({
     image: story.image,
@@ -641,6 +643,34 @@ export default function HackathonsWorkshopsSection() {
               </span>
             </div>
           </header>
+
+          <div className="mb-12 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
+            <GuidelineFanPreloader
+              text="Hands On Labs"
+              title="Verified Workshops"
+              headline="Build Learn Ship"
+              place="CHN"
+              region="IND"
+              counterLabel="LAB"
+              paper="#ffffff"
+              ink="#111111"
+              accent="#18181b"
+              height="clamp(460px, 72vh, 680px)"
+              images={workshopReelImages}
+              labels={{
+                top: ["Vol. 2026", "Workshops / Labs", "Plate 01"],
+                bottom: ["K7 · SRMIST · CEG · Outskill", "Seven plates"],
+                cube: ["Applied Labs", "Four cohorts", "Plate 02"],
+                cubeNote: ["Cyber & Backend"],
+                cubeSide: ["Certificates", "Live Sessions", "Take 02"],
+                ring: ["Five frames", "Plate 03", "Lab Series"],
+                ringNote: ["Hands-on", "Take 03"],
+                ringSide: ["Verified", "Chennai · 2025–26"],
+                print: ["Certificates", "Plate 04", "Live Demos"],
+                printNote: ["Front / Back", "Archived"],
+              }}
+            />
+          </div>
 
           <div data-lab-spread="true" data-signal-cursor="Warp">
             <WarpGrid
