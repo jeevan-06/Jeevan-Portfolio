@@ -11,12 +11,12 @@ import { SignalNode } from "@/components/providers/SignalProvider";
 import styles from "./WorkSection.module.css";
 
 const PROJECT_WASH_META: { word: string; colour: string; ink: string }[] = [
-  { word: "FORENSIQ", colour: "#0f172a", ink: "#f8fafc" },
-  { word: "PHISHGUARD", colour: "#3b0764", ink: "#faf5ff" },
-  { word: "ROASTER", colour: "#7f1d1d", ink: "#fef2f2" },
-  { word: "VIBECODE", colour: "#18181b", ink: "#fafafa" },
-  { word: "AIRSHARE", colour: "#0c4a6e", ink: "#f0f9ff" },
-  { word: "QUEUECURE", colour: "#064e3b", ink: "#ecfdf5" },
+  { word: "FORENSIQ", colour: "#ffffff", ink: "#111111" },
+  { word: "PHISHGUARD", colour: "#faf8ff", ink: "#111111" },
+  { word: "ROASTER", colour: "#fff8f8", ink: "#111111" },
+  { word: "VIBECODE", colour: "#fafafa", ink: "#111111" },
+  { word: "AIRSHARE", colour: "#f6faff", ink: "#111111" },
+  { word: "QUEUECURE", colour: "#f6fbf9", ink: "#111111" },
 ];
 
 interface ProjectItem {
@@ -192,18 +192,18 @@ export default function WorkSection() {
       <ColourWash
         slides={washSlides}
         interval={0}
-        duration={1.0}
+        duration={0.65}
         activeIndex={activeIndex}
         onIndexChange={setActiveIndex}
         headerOverlay={
           <div className="flex flex-wrap items-start justify-between gap-4 px-[5vw] pt-16 sm:pt-20">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] opacity-80">
-                <span className="size-1.5 rounded-full bg-current" />
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-black/65">
+                <span className="size-1.5 rounded-full bg-black" />
                 02 / SELECTED WORK
                 <SignalNode id="work-lens" color="blue" label="Project Signal" className="ml-1" />
               </div>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-black sm:text-3xl">
                 <ShatterType text="Featured Projects" as="span" />
               </h2>
             </div>
@@ -220,10 +220,10 @@ export default function WorkSection() {
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     aria-current={isActive ? "true" : undefined}
-                    className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition-all ${
+                    className={`rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition-all ${
                       isActive
-                        ? "bg-white text-black shadow-sm"
-                        : "bg-white/15 text-current hover:bg-white/25"
+                        ? "border-black bg-black text-white shadow-sm"
+                        : "border-black/15 bg-white/80 text-black/75 hover:border-black/40 hover:text-black"
                     }`}
                   >
                     {project.number} · {project.shortLabel}
@@ -241,7 +241,7 @@ export default function WorkSection() {
                 type="button"
                 onClick={() => setSelectedProject(project)}
                 data-signal-cursor="Inspect"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-black shadow-sm transition-transform hover:-translate-y-px"
+                className="inline-flex items-center gap-1.5 rounded-full bg-black px-4 py-2 text-xs font-semibold text-white shadow-sm transition-transform hover:-translate-y-px hover:bg-black/85"
               >
                 <Layers size={14} aria-hidden="true" />
                 More Details &amp; UI Preview
@@ -250,7 +250,7 @@ export default function WorkSection() {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-current/35 bg-white/10 px-4 py-2 text-xs font-semibold text-current backdrop-blur-sm transition-colors hover:bg-white/20"
+                className="inline-flex items-center gap-1 rounded-full border border-black/25 bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:border-black hover:bg-black/5"
               >
                 View on GitHub <ArrowUpRight size={14} aria-hidden="true" />
               </a>

@@ -49,7 +49,7 @@ export default function Home() {
           <HomeHero />
         </Scene>
 
-        <Scene order={3} runway={5} id="work">
+        <Scene order={3} runway={7} id="work">
           <WorkSection />
         </Scene>
 

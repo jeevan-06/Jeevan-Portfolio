@@ -48,7 +48,13 @@ export function ColourWash({
   const line = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(activeIndex ?? 0);
   const [prev, setPrev] = useState<{ index: number; dir: number } | null>(null);
-  const state = useRef({ index: activeIndex ?? 0, busy: false, paused: false, timer: null as Animation | null });
+  const state = useRef({
+    index: activeIndex ?? 0,
+    busy: false,
+    paused: false,
+    queued: null as number | null,
+    timer: null as Animation | null,
+  });
   const goRef = useRef<(to: number) => void>(() => {});
   const onIndexChangeRef = useRef(onIndexChange);
   const n = slides.length;
@@ -83,11 +89,16 @@ export function ColourWash({
   const go = useCallback(
     (to: number) => {
       const s = state.current;
-      if (s.busy || n < 2) return;
+      if (n < 2) return;
       const next = ((to % n) + n) % n;
+      if (s.busy) {
+        s.queued = next;
+        return;
+      }
       if (next === s.index) return;
       const dir = to > s.index ? 1 : -1;
       s.busy = true;
+      s.queued = null;
       const t = s.timer;
       const k = t && interval ? Math.min(1, Number(t.currentTime ?? 0) / (interval * 1000)) : 0;
       t?.cancel();
@@ -95,7 +106,7 @@ export function ColourWash({
       if (k > 0)
         line.current?.animate(
           { transform: [`scaleX(${k})`, "scaleX(0)"], transformOrigin: ["right", "right"] },
-          { duration: 600, easing: EASE },
+          { duration: 400, easing: EASE },
         );
       const img = new Image();
       img.src = slides[next].src;
@@ -110,7 +121,12 @@ export function ColourWash({
           setTimeout(() => {
             s.busy = false;
             countdown();
-          }, duration * 1000 + 150);
+            if (s.queued !== null && s.queued !== s.index) {
+              const q = s.queued;
+              s.queued = null;
+              goRef.current(q);
+            }
+          }, duration * 1000 + 80);
         });
     },
     [n, slides, duration, interval, countdown],
@@ -121,7 +137,7 @@ export function ColourWash({
   });
 
   useEffect(() => {
-    if (typeof activeIndex === "number" && activeIndex !== state.current.index && !state.current.busy) {
+    if (typeof activeIndex === "number" && activeIndex !== state.current.index) {
       const raf = window.requestAnimationFrame(() => goRef.current(activeIndex));
       return () => window.cancelAnimationFrame(raf);
     }
@@ -275,7 +291,7 @@ export function ColourWash({
 
       {headerOverlay ? <div className="relative z-20">{headerOverlay}</div> : null}
 
-      <div className="absolute inset-x-0 top-[33%] grid -translate-y-1/2 justify-items-center py-[0.12em] text-[24vw] leading-[0.8] font-semibold tracking-[-0.06em] opacity-25 [clip-path:inset(0_-50vw)] sm:top-1/2 sm:text-[clamp(5.5rem,20vw,20rem)]">
+      <div className="absolute inset-x-0 top-[33%] grid -translate-y-1/2 justify-items-center py-[0.12em] text-[24vw] leading-[0.8] font-semibold tracking-[-0.06em] opacity-[0.07] [clip-path:inset(0_-50vw)] sm:top-1/2 sm:text-[clamp(5.5rem,20vw,20rem)]">
         {prev && prev.index !== index && word(prev.index, true)}
         {word(index, false)}
       </div>
