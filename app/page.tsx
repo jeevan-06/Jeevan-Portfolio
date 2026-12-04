@@ -11,7 +11,6 @@ import ConnectSection from "@/components/sections/ConnectSection";
 import PortfolioFooter from "@/components/sections/PortfolioFooter";
 import AmbientMusicPlayer from "@/components/ui/AmbientMusicPlayer";
 import { SignalProvider } from "@/components/providers/SignalProvider";
-import SignalHUD from "@/components/ui/SignalHUD";
 
 
 /*
@@ -72,7 +71,6 @@ export default function Home() {
         <PortfolioFooter />
       </main>
       <AmbientMusicPlayer />
-      <SignalHUD />
     </SignalProvider>
   );
 }
