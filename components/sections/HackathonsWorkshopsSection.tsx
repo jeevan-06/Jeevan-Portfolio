@@ -9,14 +9,13 @@ import {
   BookOpen,
   Compass,
   Flame,
-  Sparkles,
-  Star,
   X,
 } from "lucide-react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import FrostedFolderLookbook, {
   type FolderSheet,
 } from "@/components/ui/frosted-folder-lookbook";
+import { WarpGrid, type WarpItem } from "@/components/ui/warp-grid";
 import ShatterType from "@/components/ui/ShatterType";
 import { SignalNode } from "@/components/providers/SignalProvider";
 import styles from "./HackathonsWorkshopsSection.module.css";
@@ -411,11 +410,22 @@ function BrandLogo({ type }: { type: LogoType }) {
 export default function HackathonsWorkshopsSection() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [storyIdx, setStoryIdx] = useState(0);
-  const [activeWorkshopIdx, setActiveWorkshopIdx] = useState(0);
   const [lightboxPhoto, setLightboxPhoto] = useState<WorkshopPhoto | null>(null);
 
   const activeStory = HACKATHON_STORIES[storyIdx] ?? HACKATHON_STORIES[0];
-  const activeWorkshop = WORKSHOP_PASSES[activeWorkshopIdx];
+
+  const workshopGallery = WORKSHOP_PASSES.flatMap((pass) =>
+    (pass.photos ?? []).map((photo) => ({
+      photo,
+      warpItem: {
+        src: photo.src,
+        alt: photo.alt,
+        title: `${pass.title} — ${photo.label}`,
+        meta: `${pass.org} · ${pass.date}`,
+      } satisfies WarpItem,
+    }))
+  );
+  const workshopWarpItems: WarpItem[] = workshopGallery.map((entry) => entry.warpItem);
 
   const folderSheets: FolderSheet[] = HACKATHON_STORIES.slice(0, 4).map((story) => ({
     image: story.image,
@@ -627,165 +637,21 @@ export default function HackathonsWorkshopsSection() {
             <div className={styles.passportBadge}>
               <Compass size={15} aria-hidden="true" />
               <span>
-                0{activeWorkshopIdx + 1} / 0{WORKSHOP_PASSES.length} · Click any photo to
-                zoom
+                {WORKSHOP_PASSES.length} Labs · {workshopWarpItems.length} Artifacts · Click any card to zoom
               </span>
             </div>
           </header>
 
-          <div className={styles.workshopSplit} data-lab-spread="true" data-signal-cursor="Album">
-            {/* Left Rail: 4 Interactive Workshop Selectors */}
-            <div className={styles.workshopRail} role="tablist" aria-label="Workshops">
-              {WORKSHOP_PASSES.map((pass, idx) => {
-                const isSelected = idx === activeWorkshopIdx;
-                return (
-                  <button
-                    key={pass.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    data-lab-pass="true"
-                    onClick={() => setActiveWorkshopIdx(idx)}
-                    className={`${styles.railCard} ${
-                      isSelected ? styles.railCardActive : ""
-                    }`}
-                  >
-                    <div className={styles.railTop}>
-                      <span className={styles.railIndex}>0{idx + 1}</span>
-                      <span className={styles.railDate}>{pass.date}</span>
-                    </div>
-
-                    <div className={styles.railMain}>
-                      <div className={styles.passLogo}>
-                        <BrandLogo type={pass.logo} />
-                      </div>
-                      <div className={styles.railText}>
-                        <h3 className={styles.railTitle}>{pass.title}</h3>
-                        <span className={styles.railOrg}>{pass.org}</span>
-                      </div>
-                    </div>
-
-                    {pass.badge && (
-                      <div className={styles.distinctionRow}>
-                        <Star size={11} fill="currentColor" aria-hidden="true" />
-                        <span>{pass.badge}</span>
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right Stage: Visual Spotlight + Certificate & Live Session Photos */}
-            <div className={styles.workshopSpotlight}>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeWorkshop.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.28, ease: "easeOut" }}
-                  className={styles.spotlightInner}
-                >
-                  <div className={styles.spotlightHead}>
-                    <div>
-                      <span className={styles.spotlightMeta}>
-                        {activeWorkshop.id} · {activeWorkshop.org} · {activeWorkshop.date}
-                      </span>
-                      <h3 className={styles.spotlightTitle}>{activeWorkshop.title}</h3>
-                    </div>
-
-                    <motion.span
-                      initial={{ scale: 1.28, rotate: -12, opacity: 0.7 }}
-                      animate={{ scale: 1, rotate: -4, opacity: 1 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                      className={`${styles.inkStamp} ${
-                        activeWorkshop.stampTone === "gold"
-                          ? styles.stampGold
-                          : activeWorkshop.stampTone === "blue"
-                            ? styles.stampBlue
-                            : activeWorkshop.stampTone === "crimson"
-                              ? styles.stampCrimson
-                              : styles.stampInk
-                      }`}
-                    >
-                      {activeWorkshop.stamp}
-                    </motion.span>
-                  </div>
-
-                  {activeWorkshop.photos && activeWorkshop.photos.length > 0 && (
-                    <div className={styles.spotlightGallery}>
-                      {activeWorkshop.photos.map((photo, pIdx) => (
-                        <button
-                          key={photo.src}
-                          type="button"
-                          onClick={() => setLightboxPhoto(photo)}
-                          className={`${styles.spotlightPhotoBtn} ${
-                            pIdx === 0 ? styles.spotlightPhotoPrimary : ""
-                          }`}
-                          aria-label={`Zoom ${photo.label}`}
-                        >
-                          <div className={styles.spotlightPhotoWrap}>
-                            <Image
-                              src={photo.src}
-                              alt={photo.alt}
-                              fill
-                              sizes="(max-width: 1024px) 90vw, 420px"
-                              style={{ objectFit: "cover" }}
-                            />
-                          </div>
-                          <span className={styles.spotlightPhotoTag}>
-                            <Sparkles size={11} aria-hidden="true" />
-                            {photo.label}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  <p className={styles.spotlightDesc}>{activeWorkshop.takeaway}</p>
-
-                  <div className={styles.spotlightFoot}>
-                    <div className={styles.skillPills}>
-                      {activeWorkshop.skills.map((skill) => (
-                        <span key={skill} className={styles.skillPill}>
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className={styles.spotlightNav}>
-                      <button
-                        type="button"
-                        aria-label="Previous workshop"
-                        onClick={() =>
-                          setActiveWorkshopIdx(
-                            (prev) =>
-                              (prev - 1 + WORKSHOP_PASSES.length) %
-                              WORKSHOP_PASSES.length
-                          )
-                        }
-                        className={styles.navCircle}
-                      >
-                        <ArrowLeft size={14} />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Next workshop"
-                        onClick={() =>
-                          setActiveWorkshopIdx(
-                            (prev) => (prev + 1) % WORKSHOP_PASSES.length
-                          )
-                        }
-                        className={styles.navCircleDark}
-                      >
-                        <ArrowRight size={14} />
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+          <div data-lab-spread="true" data-signal-cursor="Warp">
+            <WarpGrid
+              items={workshopWarpItems}
+              warp={1}
+              aspect={3 / 2}
+              onItemClick={(_, idx) => {
+                const entry = workshopGallery[idx];
+                if (entry) setLightboxPhoto(entry.photo);
+              }}
+            />
           </div>
         </div>
       </section>
