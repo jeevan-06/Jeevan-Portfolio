@@ -479,7 +479,10 @@ export default function HackathonsWorkshopsSection() {
 
           {/* Side-by-Side: Left 3D GlassCube + Right Synced Sprint Details & Visual */}
           <div className={styles.hackathonSplit}>
-            <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-zinc-200 bg-[#d8d8dc] lg:min-h-[540px]">
+            <div
+              data-signal-cursor="Rotate"
+              className="relative min-h-[420px] overflow-hidden rounded-2xl border border-zinc-200 bg-[#d8d8dc] lg:min-h-[540px]"
+            >
               <GlassCube
                 palette={activePalette}
                 theme="light"
