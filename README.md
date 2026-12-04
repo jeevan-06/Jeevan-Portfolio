@@ -20,19 +20,19 @@
 
 ## Overview
 
-A modern, interactive developer portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Three.js**, **GSAP**, and **Tailwind CSS v4**. Designed as a sequence of editorial, scroll-driven scenes paired with tactile, physics-based UI components — from a 3D hackathon cylinder and swinging picture-rail certificate wall to an interactive Three.js critter footer and direct email delivery.
+A modern, interactive developer portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Three.js**, **GSAP**, and **Tailwind CSS v4**. Designed as a sequence of editorial, scroll-driven scenes paired with tactile, physics-based UI components — from a `ColourWash` project showcase, `FrostedFolderLookbook` hackathon archive, and `GuidelineFanPreloader` 4-scene workshop reel to a swinging picture-rail certificate wall, interactive Three.js critter footer, and direct Gmail delivery.
 
 ---
 
 ## Key Sections & Interactive Features
 
 - **01 · Tunnel Intro & Hero (`TunnelIntro`, `HomeHero`)** — Sticky scroll-scrubbed entrance transitioning into an editorial developer hero.
-- **02 · Projects (`WorkSection`)** — Curated builds including **ForensIQ**, **PhishGuard**, **Airshare AI**, **Queue Cure**, **Link Roaster**, and **Vibe Coding**.
+- **02 · Projects (`WorkSection`)** — Light-themed `ColourWash` full-frame UI showcase featuring **ForensIQ**, **PhishGuard**, **Airshare AI**, **Queue Cure '26**, **Link Roaster**, and **Vibe Coding**.
 - **03 · Experience (`ExperienceSection`)** — Full-stack and security engineering internships across **Webstack**, **GameTech**, **IndiWebPros**, and **Zintora**.
 - **04 · Technical Skills (`TechnicalSkillsSection`)** — Interactive stack breakdown spanning Full-Stack Web, Cybersecurity, Cloud, and AI/ML.
 - **05 · Achievement Wheel (`AchievementsSection`)** — Physics-driven `FerrisWheelGallery` highlighting **Top Performer (IndiWebPros)**, **Campus Mantri (GeeksforGeeks)**, **Google Cloud Arcade Facilitator**, and **Smart India Hackathon 2025**.
 - **06 · Certifications Wall (`CertificationsSection`)** — Interactive `PictureRailGallery` with brass rail lighting, pendulum swing physics, 3D lift-and-flip credential inspection, and a live Credly & security badge marquee.
-- **07 · Hackathons & Workshops (`HackathonsWorkshopsSection`)** — 3D `CircularCarousel` cylinder showcase for 6 hackathon sprints paired with an interactive workshop deck (**K7 Security**, **Kurukshetra**, **Outskill**, **SRMIST**).
+- **07 · Hackathons & Workshops (`HackathonsWorkshopsSection`)** — Interactive `FrostedFolderLookbook` + sprint dossier for 6 hackathon builds (**Queue Cure '26**, **Orchestrate**, **Gemini.exe**, **Viksit Bharat Buildathon**, **Simverse**, **SIH 2025**) paired with a 4-scene `GuidelineFanPreloader` kinetic workshop reel (**K7 Academy · UmagineTN 2026**, **SRMIST**, **Kurukshetra '25 · CEG**, **Outskill**).
 - **08 · Contact (`ConnectSection`)** — Split-panel dark/light showcase with live Chennai IST clock, animated `FocusCorners` project preview, inquiry presets, and direct Gmail delivery powered by **Web3Forms**.
 - **09 · Interactive Footer (`PortfolioFooter`)** — Three.js physics-driven `FuzzyCritterFooter` with draggable/throwable critters, curving wordmark, and linked ecosystem badges (**GitHub**, **Gemini**, **GeeksforGeeks**, **IBM**, **Amazon**, **Microsoft**).
 - **Typography & Motion** — Glass-shard `ShatterType` interactive headings, GSAP `ScrollTrigger` scene scrubbing, and `Lenis` smooth scrolling with `prefers-reduced-motion` support.
@@ -65,10 +65,13 @@ A modern, interactive developer portfolio built with **Next.js 16 (App Router)**
 │   ├── layout/                   # Scene wrapper, SmoothScroll (Lenis)
 │   ├── sections/                 # HomeHero, Work, Experience, Skills, Achievements,
 │   │                             # Certifications, HackathonsWorkshops, Connect, PortfolioFooter
-│   └── ui/                       # ShatterType, CircularCarousel, PictureRailGallery,
-│                                 # FerrisWheelGallery, FuzzyCritterFooter, AuthSectionTwo
+│   └── ui/                       # ShatterType, ColourWash, FrostedFolderLookbook,
+│                                 # GuidelineFanPreloader, PictureRailGallery, FerrisWheelGallery,
+│                                 # FuzzyCritterFooter, AuthSectionTwo, AmbientMusicPlayer
 ├── lib/                          # Site constants (PERSON, SITE_URL), GSAP, i18n, utils
-└── public/images/                # Project, experience, achievement, certification & workshop assets
+└── public/
+    ├── Jeevan_Kumar_Resume.pdf   # Downloadable resume PDF
+    └── images/                   # Project, experience, achievement, certification & workshop assets
 ```
 
 ---
