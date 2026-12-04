@@ -9,13 +9,11 @@ import {
   BookOpen,
   Compass,
   Flame,
-  X,
 } from "lucide-react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import FrostedFolderLookbook, {
   type FolderSheet,
 } from "@/components/ui/frosted-folder-lookbook";
-import { WarpGrid, type WarpItem } from "@/components/ui/warp-grid";
 import GuidelineFanPreloader from "@/components/ui/guideline-fan-preloader";
 import ShatterType from "@/components/ui/ShatterType";
 import { SignalNode } from "@/components/providers/SignalProvider";
@@ -411,23 +409,12 @@ function BrandLogo({ type }: { type: LogoType }) {
 export default function HackathonsWorkshopsSection() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [storyIdx, setStoryIdx] = useState(0);
-  const [lightboxPhoto, setLightboxPhoto] = useState<WorkshopPhoto | null>(null);
 
   const activeStory = HACKATHON_STORIES[storyIdx] ?? HACKATHON_STORIES[0];
 
-  const workshopGallery = WORKSHOP_PASSES.flatMap((pass) =>
-    (pass.photos ?? []).map((photo) => ({
-      photo,
-      warpItem: {
-        src: photo.src,
-        alt: photo.alt,
-        title: `${pass.title} — ${photo.label}`,
-        meta: `${pass.org} · ${pass.date}`,
-      } satisfies WarpItem,
-    }))
-  );
-  const workshopWarpItems: WarpItem[] = workshopGallery.map((entry) => entry.warpItem);
-  const workshopReelImages = workshopGallery.slice(0, 7).map((entry) => entry.photo.src);
+  const workshopReelImages = WORKSHOP_PASSES.flatMap((pass) =>
+    (pass.photos ?? []).map((photo) => photo.src)
+  ).slice(0, 7);
 
   const folderSheets: FolderSheet[] = HACKATHON_STORIES.slice(0, 4).map((story) => ({
     image: story.image,
@@ -639,12 +626,12 @@ export default function HackathonsWorkshopsSection() {
             <div className={styles.passportBadge}>
               <Compass size={15} aria-hidden="true" />
               <span>
-                {WORKSHOP_PASSES.length} Labs · {workshopWarpItems.length} Artifacts · Click any card to zoom
+                {WORKSHOP_PASSES.length} Labs · 4-Scene Kinetic Reel
               </span>
             </div>
           </header>
 
-          <div className="mb-12 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
             <GuidelineFanPreloader
               text="Hands On Labs"
               title="Verified Workshops"
@@ -671,54 +658,8 @@ export default function HackathonsWorkshopsSection() {
               }}
             />
           </div>
-
-          <div data-lab-spread="true" data-signal-cursor="Warp">
-            <WarpGrid
-              items={workshopWarpItems}
-              warp={1}
-              aspect={3 / 2}
-              onItemClick={(_, idx) => {
-                const entry = workshopGallery[idx];
-                if (entry) setLightboxPhoto(entry.photo);
-              }}
-            />
-          </div>
         </div>
       </section>
-
-      {lightboxPhoto && (
-        <div
-          className={styles.lightboxBackdrop}
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxPhoto.label}
-          onClick={() => setLightboxPhoto(null)}
-        >
-          <div
-            className={styles.lightboxContent}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setLightboxPhoto(null)}
-              className={styles.lightboxClose}
-              aria-label="Close image preview"
-            >
-              <X size={18} />
-            </button>
-            <div className={styles.lightboxImgWrap}>
-              <Image
-                src={lightboxPhoto.src}
-                alt={lightboxPhoto.alt}
-                fill
-                sizes="90vw"
-                style={{ objectFit: "contain" }}
-              />
-            </div>
-            <p className={styles.lightboxCaption}>{lightboxPhoto.label}</p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
