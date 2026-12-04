@@ -1,24 +1,23 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Layers, X } from "lucide-react";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import { sceneScrub } from "@/lib/scene";
-import { getLenis } from "@/lib/lenis";
 import ShatterType from "@/components/ui/ShatterType";
-import ClassifiedNote from "@/components/ui/ClassifiedNote";
+import ColourWash, { type WashSlide } from "@/components/ui/colour-wash";
 import { SignalNode } from "@/components/providers/SignalProvider";
-
-const PROJECT_SECRETS: Record<string, string> = {
-  "01": "98% enhancement quality score · 95.8% 3D face reconstruction confidence.",
-  "02": "8 req/min IP rate limiter · 6 typed error guards · split Vercel + Railway.",
-  "03": "MediaPipe 21-point hand landmarks over peer WebRTC data channels.",
-  "04": "Zero-touch digital token queue designed under strict 24h sprint clock.",
-  "05": "Sub-50ms lexical URL + SSL chain scoring before page render.",
-  "06": "Built to turn natural-language intent into live multi-file scaffolds.",
-};
 import styles from "./WorkSection.module.css";
+
+const PROJECT_WASH_META: { word: string; colour: string; ink: string }[] = [
+  { word: "FORENSIQ", colour: "#0f172a", ink: "#f8fafc" },
+  { word: "PHISHGUARD", colour: "#3b0764", ink: "#faf5ff" },
+  { word: "ROASTER", colour: "#7f1d1d", ink: "#fef2f2" },
+  { word: "VIBECODE", colour: "#18181b", ink: "#fafafa" },
+  { word: "AIRSHARE", colour: "#0c4a6e", ink: "#f0f9ff" },
+  { word: "QUEUECURE", colour: "#064e3b", ink: "#ecfdf5" },
+];
 
 interface ProjectItem {
   number: string;
@@ -147,196 +146,118 @@ const PROJECTS: ProjectItem[] = [
 
 export default function WorkSection() {
   const rootEl = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
+  const washSlides = useMemo<WashSlide[]>(
+    () =>
+      PROJECTS.map((project, idx) => {
+        const meta = PROJECT_WASH_META[idx] ?? PROJECT_WASH_META[0];
+        return {
+          src: project.image,
+          alt: `${project.title} showcase`,
+          word: meta.word,
+          title: `${project.number} · ${project.title}`,
+          caption: project.description,
+          colour: meta.colour,
+          ink: meta.ink,
+        };
+      }),
+    [],
+  );
+
   useEffect(() => {
-    if (!rootEl.current || !trackRef.current) return;
-    if (prefersReducedMotion()) return;
+    if (!rootEl.current || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(min-width: 1001px)", () => {
-        const track = trackRef.current!;
-        const getScrollDistance = () =>
-          Math.max(0, track.scrollWidth - window.innerWidth);
-
-        const tween = gsap.to(track, {
-          x: () => -getScrollDistance(),
-          ease: "none",
-          scrollTrigger: {
-            ...sceneScrub(rootEl.current!),
-            scrub: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              setProgress(self.progress);
-              const idx = Math.min(
-                PROJECTS.length - 1,
-                Math.round(self.progress * (PROJECTS.length - 1))
-              );
-              setActiveIndex(idx);
-            },
-          },
-        });
-
-        scrollTriggerRef.current = tween.scrollTrigger ?? null;
+      ScrollTrigger.create({
+        ...sceneScrub(rootEl.current!),
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const idx = Math.min(
+            PROJECTS.length - 1,
+            Math.round(self.progress * (PROJECTS.length - 1)),
+          );
+          setActiveIndex((prev) => (prev === idx ? prev : idx));
+        },
       });
     }, rootEl);
 
-    return () => {
-      scrollTriggerRef.current = null;
-      ctx.revert();
-    };
-  }, []);
-
-  const jumpToProject = useCallback((idx: number) => {
-    setActiveIndex(idx);
-    const st = scrollTriggerRef.current;
-    if (!st) return;
-
-    const targetY =
-      st.start + (idx / (PROJECTS.length - 1)) * (st.end - st.start);
-    const lenis = getLenis();
-    if (lenis) {
-      lenis.scrollTo(targetY, { duration: 0.9 });
-    } else {
-      window.scrollTo({ top: targetY, behavior: "smooth" });
-    }
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section className={styles.wrap} ref={rootEl}>
-      {/* ── Top Header Bar ────────────────────────────────────── */}
-      <div className={styles.topBar}>
-        <div>
-          <div className={styles.eyebrow}>
-            <span className={styles.eyebrowDot} />
-            02 / SELECTED WORK
-            <SignalNode id="work-lens" color="blue" label="Project Signal" className="ml-1" />
+    <section ref={rootEl} className="relative h-svh w-full overflow-hidden">
+      <ColourWash
+        slides={washSlides}
+        interval={0}
+        duration={1.0}
+        activeIndex={activeIndex}
+        onIndexChange={setActiveIndex}
+        headerOverlay={
+          <div className="flex flex-wrap items-start justify-between gap-4 px-[5vw] pt-16 sm:pt-20">
+            <div>
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] opacity-80">
+                <span className="size-1.5 rounded-full bg-current" />
+                02 / SELECTED WORK
+                <SignalNode id="work-lens" color="blue" label="Project Signal" className="ml-1" />
+              </div>
+              <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+                <ShatterType text="Featured Projects" as="span" />
+              </h2>
+            </div>
+
+            <nav
+              aria-label="Project quick navigation"
+              className="pointer-events-auto flex flex-wrap items-center gap-1.5"
+            >
+              {PROJECTS.map((project, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={project.number}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition-all ${
+                      isActive
+                        ? "bg-white text-black shadow-sm"
+                        : "bg-white/15 text-current hover:bg-white/25"
+                    }`}
+                  >
+                    {project.number} · {project.shortLabel}
+                  </button>
+                );
+              })}
+            </nav>
           </div>
-          <ShatterType text="Featured Projects" as="h2" className={styles.sectionHeading} />
-        </div>
-
-        <div className={styles.counterBox}>
-          <span className={styles.counterText}>
-            {String(activeIndex + 1).padStart(2, "0")}{" "}
-            <span className={styles.counterMuted}>
-              / {String(PROJECTS.length).padStart(2, "0")}
-            </span>
-          </span>
-          <div className={styles.progressTrack} aria-hidden="true">
-            <div
-              className={styles.progressFill}
-              style={{
-                width: `${Math.max(12, Math.round(progress * 100))}%`,
-                background: "linear-gradient(90deg, #ef4444, #3b82f6, #9333ea)",
-              }}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* ── Horizontal Keynote Stage ──────────────────────────── */}
-      <div className={styles.stage}>
-        <div className={styles.track} ref={trackRef}>
-          {PROJECTS.map((project, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <article
-                key={project.number}
-                data-signal-cursor="Inspect"
-                className={`${styles.card} ${isActive ? styles.cardActive : ""}`}
-              >
-                <div className={styles.visualWrap}>
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} showcase`}
-                    fill
-                    sizes="(max-width: 1000px) 92vw, 700px"
-                    className={styles.visualImg}
-                    priority={idx < 2}
-                  />
-                </div>
-
-                <div className={styles.cardBody}>
-                  <div className={styles.cardHeader}>
-                    <div className={styles.cardTitleGroup}>
-                      <span className={styles.cardNumber}>{project.number}</span>
-                      <h3 className={styles.cardTitle}>{project.title}</h3>
-                    </div>
-
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.githubLink}
-                      aria-label={`View ${project.title} on GitHub`}
-                    >
-                      View on GitHub{" "}
-                      <ArrowUpRight size={14} className={styles.arrowIcon} />
-                    </a>
-                  </div>
-
-                  <p className={styles.cardDesc}>{project.description}</p>
-
-                  <div className={styles.stackRow}>
-                    {project.stack.map((tech) => (
-                      <span key={tech} className={styles.stackPill}>
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {PROJECT_SECRETS[project.number] && (
-                    <ClassifiedNote
-                      secret={PROJECT_SECRETS[project.number]}
-                      label="FIELD TELEMETRY"
-                    />
-                  )}
-
-                  <div className={styles.cardActionsRow}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className={styles.detailsBtn}
-                    >
-                      <Layers size={14} aria-hidden="true" />
-                      More Details &amp; UI Preview
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* ── Bottom Interactive Project Dock ───────────────────── */}
-      <div className={styles.dockWrap}>
-        <nav className={styles.dock} aria-label="Project quick navigation">
-          {PROJECTS.map((project, idx) => {
-            const isActive = idx === activeIndex;
-            return (
+        }
+        renderActions={(idx) => {
+          const project = PROJECTS[idx] ?? PROJECTS[0];
+          return (
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
-                key={project.number}
                 type="button"
-                onClick={() => jumpToProject(idx)}
-                className={`${styles.dockBtn} ${
-                  isActive ? styles.dockBtnActive : ""
-                }`}
-                aria-current={isActive ? "true" : undefined}
+                onClick={() => setSelectedProject(project)}
+                data-signal-cursor="Inspect"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-black shadow-sm transition-transform hover:-translate-y-px"
               >
-                <span>{project.number}</span>
-                <span>{project.shortLabel}</span>
+                <Layers size={14} aria-hidden="true" />
+                More Details &amp; UI Preview
               </button>
-            );
-          })}
-        </nav>
-      </div>
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-full border border-current/35 bg-white/10 px-4 py-2 text-xs font-semibold text-current backdrop-blur-sm transition-colors hover:bg-white/20"
+              >
+                View on GitHub <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          );
+        }}
+      />
       {/* ── Project More Details & UI Screenshot Modal ─────────── */}
       {selectedProject && (
         <div
