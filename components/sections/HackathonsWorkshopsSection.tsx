@@ -14,22 +14,12 @@ import {
   X,
 } from "lucide-react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
-import GlassCube, {
-  GLASS_CUBE_PALETTES,
-  type GlassCubePalette,
-} from "@/components/ui/glass-cube";
+import FrostedFolderLookbook, {
+  type FolderSheet,
+} from "@/components/ui/frosted-folder-lookbook";
 import ShatterType from "@/components/ui/ShatterType";
 import { SignalNode } from "@/components/providers/SignalProvider";
 import styles from "./HackathonsWorkshopsSection.module.css";
-
-const SPRINT_PALETTES: GlassCubePalette[] = [
-  "fire",
-  "violet",
-  "blue",
-  "aurora",
-  "ocean",
-  "sunset",
-];
 
 type LogoType =
   | "wooble"
@@ -426,7 +416,14 @@ export default function HackathonsWorkshopsSection() {
 
   const activeStory = HACKATHON_STORIES[storyIdx] ?? HACKATHON_STORIES[0];
   const activeWorkshop = WORKSHOP_PASSES[activeWorkshopIdx];
-  const activePalette = SPRINT_PALETTES[storyIdx % SPRINT_PALETTES.length] ?? "fire";
+
+  const folderSheets: FolderSheet[] = HACKATHON_STORIES.slice(0, 4).map((story) => ({
+    image: story.image,
+    alt: `${story.title} — ${story.org}`,
+    code: `Sprint ${story.id}`,
+    title: story.title,
+    detail: `${story.org} · ${story.date}`,
+  }));
 
   useEffect(() => {
     if (!rootRef.current || prefersReducedMotion()) return;
@@ -461,7 +458,7 @@ export default function HackathonsWorkshopsSection() {
             <div>
               <span className={styles.eyebrow}>
                 <Flame size={14} aria-hidden="true" />
-                06 / HACKATHONS · 3D GLASS CUBE SHOWCASE
+                06 / HACKATHONS · SPRINT DOSSIER
               </span>
               <h2 className={styles.heading}>
                 <ShatterType text="Six Sprints." as="span" />{" "}
@@ -473,83 +470,78 @@ export default function HackathonsWorkshopsSection() {
 
             <div className={styles.passportBadge}>
               <Compass size={15} aria-hidden="true" />
-              <span>Drag the 3D Glass Cube · Switch sprints below · {HACKATHON_STORIES.length} Sprints</span>
+              <span>Open the dossier folder · Click any sprint below · {HACKATHON_STORIES.length} Sprints</span>
             </div>
           </header>
 
-          {/* Side-by-Side: Left 3D GlassCube + Right Synced Sprint Details & Visual */}
+          {/* Side-by-Side: Left FrostedFolderLookbook + Right Synced Sprint Details & Visual */}
           <div className={styles.hackathonSplit}>
             <div
-              data-signal-cursor="Rotate"
-              className="relative min-h-[420px] overflow-hidden rounded-2xl border border-zinc-200 bg-[#d8d8dc] lg:min-h-[540px]"
+              data-signal-cursor="Inspect"
+              className="relative overflow-hidden rounded-2xl border border-zinc-200"
             >
-              <GlassCube
-                palette={activePalette}
-                theme="light"
-                wheelZoom={false}
-                className="h-full min-h-[420px] lg:min-h-[540px]"
+              <FrostedFolderLookbook
+                title="SPRINT ARCHIVE"
+                subtitle="HACKATHON DOSSIER"
+                line="2025 – 2026 · INDIA"
+                footer="OPEN TO INSPECT"
+                wordmark="SPRINTS"
+                openLabel="Open Sprint Dossier"
+                closeLabel="Close Sprint Dossier"
+                height="540px"
+                sheets={folderSheets}
+                onSheetClick={(idx) => setStoryIdx(idx)}
               />
-
-              <div
-                role="group"
-                aria-label="Select hackathon sprint"
-                className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/90 bg-white/90 px-2.5 py-1.5 text-black shadow-lg backdrop-blur-md"
-              >
-                <button
-                  type="button"
-                  onClick={() =>
-                    setStoryIdx(
-                      (prev) => (prev - 1 + HACKATHON_STORIES.length) % HACKATHON_STORIES.length
-                    )
-                  }
-                  aria-label="Previous sprint"
-                  className="grid size-6 place-items-center rounded-full text-black/70 transition-colors hover:bg-black/10 hover:text-black"
-                >
-                  <ArrowLeft className="size-3.5" aria-hidden="true" />
-                </button>
-
-                {HACKATHON_STORIES.map((story, idx) => {
-                  const p = SPRINT_PALETTES[idx % SPRINT_PALETTES.length] ?? "fire";
-                  const isActive = idx === storyIdx;
-                  return (
-                    <button
-                      key={story.id}
-                      type="button"
-                      title={`${story.id} · ${story.title}`}
-                      aria-label={`Sprint ${story.id}: ${story.title}`}
-                      aria-pressed={isActive}
-                      onClick={() => setStoryIdx(idx)}
-                      className={`size-5 rounded-full transition-transform ${
-                        isActive
-                          ? "scale-110 ring-2 ring-black ring-offset-2 ring-offset-white"
-                          : "opacity-80 hover:scale-110 hover:opacity-100"
-                      }`}
-                      style={{
-                        background: `linear-gradient(0deg, ${GLASS_CUBE_PALETTES[p].light.join(", ")})`,
-                      }}
-                    />
-                  );
-                })}
-
-                <button
-                  type="button"
-                  onClick={() => setStoryIdx((prev) => (prev + 1) % HACKATHON_STORIES.length)}
-                  aria-label="Next sprint"
-                  className="grid size-6 place-items-center rounded-full text-black/70 transition-colors hover:bg-black/10 hover:text-black"
-                >
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </button>
-
-                <span className="pl-1 pr-1 font-mono text-[11px] font-semibold tabular-nums text-black/75">
-                  {activeStory.id} / 0{HACKATHON_STORIES.length}
-                </span>
-              </div>
             </div>
 
             <div
               className={styles.storyStrip}
               style={{ "--story-accent": activeStory.accent } as React.CSSProperties}
             >
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Select hackathon sprint">
+                  {HACKATHON_STORIES.map((story, idx) => {
+                    const isActive = idx === storyIdx;
+                    return (
+                      <button
+                        key={story.id}
+                        type="button"
+                        onClick={() => setStoryIdx(idx)}
+                        aria-pressed={isActive}
+                        className={`rounded-full border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                          isActive
+                            ? "border-black bg-black text-white"
+                            : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 hover:text-black"
+                        }`}
+                      >
+                        {story.id}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setStoryIdx(
+                        (prev) => (prev - 1 + HACKATHON_STORIES.length) % HACKATHON_STORIES.length
+                      )
+                    }
+                    aria-label="Previous sprint"
+                    className="grid size-7 place-items-center rounded-full border border-zinc-200 bg-white text-black transition-colors hover:border-black"
+                  >
+                    <ArrowLeft className="size-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStoryIdx((prev) => (prev + 1) % HACKATHON_STORIES.length)}
+                    aria-label="Next sprint"
+                    className="grid size-7 place-items-center rounded-full border border-zinc-200 bg-white text-black transition-colors hover:border-black"
+                  >
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStory.id}
